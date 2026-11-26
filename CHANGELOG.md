@@ -7,6 +7,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.36 — 27 Nov 2026
+- Strip mark back to the brand typewriter wordmark (archivedmoments_ from the logo), drawn at its exact proportions and a little smaller so it doesn't spread across the strip
+- Instructions box (EYE LEVEL → TAP → POSE 4X → COLLECT) is slimmer: less padding above and below the text; the camera window still keeps the same size
+
 ## v3.35 — 27 Nov 2026
 - Upload link only counts down ("Upload 2 more") when you're uploading; during a camera session it stays "Upload 4 photos"
 - Strip mark: archivedmoments_ is now set in the typewriter face (Courier Prime Bold) instead of a scaled image, so it's crisp and never looks stretched
