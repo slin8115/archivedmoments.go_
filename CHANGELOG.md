@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.31 — 27 Nov 2026
+- Strip: "the echoes of my yesterdays_" typed just under the last photo, lined up with its left edge, in the typewriter face (also on saves and 4×6 prints)
+
 ## v3.30 — 26 Nov 2026
 - Strip mark (♠ archivedmoments_) moved down into the bottom-right corner, sitting just above the strip's bottom edge with the same margin as the side border
 
