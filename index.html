@@ -59,6 +59,14 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 /* camera booth */
 #cam{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center}
 #cam.on{display:flex}
+#ed{position:fixed;inset:0;background:#0d0a0b;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#ed.on{display:flex}
+.edf{position:relative;width:min(100%,640px);aspect-ratio:4/3;background:#111;touch-action:none;overflow:hidden}
+#edc{position:absolute;inset:0;width:100%;height:100%}
+.zoom{display:flex;align-items:center;gap:12px;width:min(92%,420px);margin-top:18px;color:#fff;font:600 15px Manrope}
+.zoom input{flex:1;height:44px;accent-color:#fff}
+.shot .adj{position:absolute;left:4px;bottom:4px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font:700 11px Manrope;pointer-events:none}
+.shot .edit{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 .vf{position:relative;width:100%;max-width:640px;aspect-ratio:4/3;overflow:hidden;background:#111}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(40vw,200px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
@@ -100,7 +108,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
         <label class="btn ghost"><span id="multiLbl">Choose 4 photos from your library</span>
           <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos from your library">
         </label>
-        <p class="hint">Add them one at a time or several at once. Each new photo goes into the next empty square. Tap a square to swap just that photo.</p>
+        <p class="hint">Add them one at a time or several at once. Each new photo goes into the next empty square. Tap a photo to move or zoom it in the frame.</p>
       </div>
 
       <div class="sec"><h2>Frames</h2><div class="chips" id="count"></div></div>
@@ -129,12 +137,22 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
     <button class="btn" id="camGo" type="button">Go</button>
   </div>
 </div>
+<div id="ed" role="dialog" aria-label="Adjust photo">
+  <p class="camtop" id="edTop">Drag to move. Pinch or use the slider to zoom.</p>
+  <div class="edf" id="edf"><canvas id="edc"></canvas></div>
+  <label class="zoom"><span>Zoom</span><input type="range" id="edz" min="1" max="4" step="0.01" value="1" aria-label="Zoom"></label>
+  <div class="camctl">
+    <button class="btn ghost" id="edReset" type="button" style="color:#fff;border-color:#555">Reset</button>
+    <label class="btn ghost" style="color:#fff;border-color:#555">Replace<input type="file" accept="image/*" id="edRep" aria-label="Replace photo"></label>
+    <button class="btn" id="edDone" type="button">Done</button>
+  </div>
+</div>
 <div id="flash"></div>
 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.3';
+const VERSION='1.4';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -165,10 +183,10 @@ function renderShots(){
   const g=$('shots');g.className='shots'+(S.n==3?' n3':'');
   g.innerHTML=Array.from({length:S.n},(_,i)=>{
     const im=S.imgs[i];
-    return `<div class="shot${im?' has':''}" style="${im?`background-image:url(${im.src})`:''}">
-      ${im?'':i+1}
-      <input type="file" accept="image/*" multiple data-i="${i}" aria-label="Photo ${i+1}">
-      ${im?`<button class="x" type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button>`:''}
+    return `<div class="shot${im?' has':''}" style="${im?`background-image:url(${thumb(im)})`:''}">
+      ${im?`<button class="edit" type="button" data-edit="${i}" aria-label="Adjust photo ${i+1}"></button><span class="adj">Adjust</span>
+      <button class="x" type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button>`
+      :`${i+1}<input type="file" accept="image/*" multiple data-i="${i}" aria-label="Add photo ${i+1}">`}
     </div>`}).join('');
 }
 const load=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=typeof src=='string'?src:URL.createObjectURL(src);});
@@ -181,7 +199,7 @@ $('shots').addEventListener('change',async e=>{
   renderShots();multiLbl();draw();
   msg.textContent=files.length>use.length?`Used the first ${use.length} of the ${files.length} photos you picked.`:'';
 });
-$('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();multiLbl();draw();});
+$('shots').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){openEd(+ed.dataset.edit);return;}const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();multiLbl();draw();});
 $('multi').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';
   if(!files.length)return;
@@ -203,6 +221,58 @@ const multiLbl=()=>{
 };
 $('date').addEventListener('change',e=>{S.date=e.target.checked;savePrefs();draw(true);});
 $('reset').addEventListener('click',()=>{S.imgs=[null,null,null,null];msg.textContent='';renderShots();multiLbl();draw();});
+
+/* ---------- framing (move / zoom each photo) ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const cropOf=im=>im._crop||(im._crop={z:1,cx:.5,cy:.5});
+function srcRect(im,fw,fh){
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,c=cropOf(im);
+  const s=Math.max(fw/iw,fh/ih)*c.z,sw=fw/s,sh=fh/s;
+  const x=clamp(c.cx*iw-sw/2,0,iw-sw),y=clamp(c.cy*ih-sh/2,0,ih-sh);
+  c.cx=(x+sw/2)/iw;c.cy=(y+sh/2)/ih;
+  return [x,y,sw,sh];
+}
+function thumb(im){
+  if(im._thumb)return im._thumb;
+  const t=document.createElement('canvas');t.width=240;t.height=180;
+  t.getContext('2d').drawImage(im,...srcRect(im,240,180),0,0,240,180);
+  return im._thumb=t.toDataURL('image/jpeg',.8);
+}
+const ed=$('ed'),edc=$('edc'),edf=$('edf'),edz=$('edz');let ei=-1,edRaf=0;
+function drawEd(){
+  edRaf=0;const im=S.imgs[ei];if(!im)return;
+  const dpr=window.devicePixelRatio||1,W=Math.round(edf.clientWidth*dpr),H=Math.round(edf.clientHeight*dpr);
+  if(edc.width!==W||edc.height!==H){edc.width=W;edc.height=H;}
+  const x=edc.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(im,...srcRect(im,W,H),0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=dpr;x.beginPath();
+  for(const f of [1/3,2/3]){x.moveTo(W*f,0);x.lineTo(W*f,H);x.moveTo(0,H*f);x.lineTo(W,H*f);}x.stroke();
+}
+const redrawEd=()=>{if(!edRaf)edRaf=requestAnimationFrame(drawEd);};
+function openEd(i){ei=i;$('edTop').textContent=`Photo ${i+1}: drag to move, pinch or slide to zoom.`;ed.classList.add('on');edz.value=cropOf(S.imgs[i]).z;requestAnimationFrame(drawEd);}
+function closeEd(){ed.classList.remove('on');const im=S.imgs[ei];if(im)im._thumb=null;ei=-1;renderShots();multiLbl();draw(true);}
+const pts=new Map();let pinch0=0,z0=1;
+edf.addEventListener('pointerdown',e=>{edf.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=cropOf(S.imgs[ei]).z;}});
+edf.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||ei<0)return;const prev=pts.get(e.pointerId),im=S.imgs[ei],c=cropOf(im);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){
+    const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,cw=edf.clientWidth,ch=edf.clientHeight;
+    const [,,sw,sh]=srcRect(im,cw,ch);
+    c.cx-=(e.clientX-prev.x)*(sw/cw)/iw;c.cy-=(e.clientY-prev.y)*(sh/ch)/ih;
+  }else if(pts.size===2&&pinch0){
+    const [a,b]=[...pts.values()];c.z=clamp(z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0,1,4);edz.value=c.z;
+  }
+  redrawEd();
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;};
+edf.addEventListener('pointerup',up);edf.addEventListener('pointercancel',up);
+edz.addEventListener('input',()=>{if(ei<0)return;cropOf(S.imgs[ei]).z=+edz.value;redrawEd();});
+$('edReset').addEventListener('click',()=>{if(ei<0)return;S.imgs[ei]._crop={z:1,cx:.5,cy:.5};edz.value=1;redrawEd();});
+$('edRep').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||ei<0)return;S.imgs[ei]=await load(f);edz.value=1;redrawEd();});
+$('edDone').addEventListener('click',closeEd);
+addEventListener('resize',()=>{if(ei>=0)redrawEd();});
 
 /* ---------- drawing ---------- */
 const LOGO=new Image();LOGO.src='logo.png';
@@ -262,13 +332,13 @@ async function draw(quiet){
     const x=pad,y=pad+i*(fh+gap),im=S.imgs[i];
     if(im){
       const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
-      const s=Math.max(fw/iw,fh/ih),sw=fw/s,sh=fh/s;
+      const [sx,sy,sw,sh]=srcRect(im,fw,fh);
       if(S.filter=='vintage'||S.filter=='vcolour'){
         // soften like an old booth lens: shrink then scale back up
         const t=document.createElement('canvas');t.width=Math.round(fw*K*.5);t.height=Math.round(fh*K*.5);
-        t.getContext('2d').drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,t.width,t.height);
+        t.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,t.width,t.height);
         c.drawImage(t,x,y,fw,fh);
-      }else c.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,fw,fh);
+      }else c.drawImage(im,sx,sy,sw,sh,x,y,fw,fh);
       tone(c,x,y,fw,fh);
     }else{
       c.fillStyle=S.colour=='black'?'#2a2a2a':'rgba(0,0,0,.08)';c.fillRect(x,y,fw,fh);

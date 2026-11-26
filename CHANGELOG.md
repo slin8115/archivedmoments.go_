@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.4 — 26 Nov 2026
+- Adjust each photo: tap a photo's square to drag it into place and pinch (or use the slider) to zoom, with a thirds grid to help line it up
+- Reset and Replace buttons on the adjust screen
+- Square thumbnails now show the framing you chose
+
 ## v1.3 — 26 Nov 2026
 - Add photos one at a time: each pick goes into the next empty square instead of replacing the strip
 - Button shows progress (e.g. Add next photo, 2 of 4); once full it starts a new strip
