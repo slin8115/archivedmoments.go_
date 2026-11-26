@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.20 — 26 Nov 2026
+- Strip screen: the PHOTOS HERE slot and strip are bigger and centred in the free space; the quote, buttons and footer sit at the bottom
+- Slightly slimmer slot plate and flaps so more of the height goes to the strip
+
 ## v3.19 — 26 Nov 2026
 - Fix for the brown band at the bottom on the home-screen app: iOS reports a viewport that's short by the status-bar height; the app now measures the real screen height on launch and stretches the wood, curtain and layout to the true bottom
 

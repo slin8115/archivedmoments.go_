@@ -135,7 +135,8 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 
 /* outside: PHOTOS HERE output slot on the wood */
 #stripScr{
-  align-items:center;padding:16px 38px 20px 12px}
+  align-items:center;padding:10px 38px 14px 12px}
+.slotarea{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 
 /* rivets: corners, mid-sides */
 
@@ -179,24 +180,24 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 
 
 /* PHOTOS HERE slot, built in code so it stays sharp; sized so the whole strip sits inside the opening */
-.chute{--sw:min(34vw,140px,calc(((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) - 450px)/4.5));flex:none;position:relative;margin-top:4px;padding:14px 22px 20px;border-radius:3px;
+.chute{--sw:min(42vw,175px,calc(((100dvh + var(--gap,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) - 385px)/4.5));flex:none;position:relative;margin:0;padding:12px 20px 16px;border-radius:3px;
   background:#1d1b1a url(metal.jpg) 0 0/256px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.6),0 0 0 2px #0b0a09,0 10px 22px rgba(0,0,0,.55)}
 .chute::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 7px 6px/12px 12px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") calc(100% - 7px) 6px/12px 12px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 50% 4px/12px 12px no-repeat,
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 7px calc(100% - 6px)/12px 12px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") calc(100% - 7px) calc(100% - 6px)/12px 12px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 50% calc(100% - 4px)/12px 12px no-repeat,
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 5px 50%/12px 12px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2014%2014%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%225%22%20fill%3D%22%238b857e%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.8%22/%3E%3Cpath%20d%3D%22M4.4%207h5.2M7%204.4v5.2%22%20stroke%3D%22%232a2725%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") calc(100% - 5px) 50%/12px 12px no-repeat}
-.cplate{display:grid;place-items:center;padding:8px 0 9px;margin:0 -4px 10px;background:#1a1817;box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
-  font:400 clamp(18px,3dvh,24px)/1.05 Anton,Oswald,Impact,sans-serif;letter-spacing:.08em;text-align:center;color:#dcd6ca}
-.mouth{position:relative;width:calc(var(--sw) + 28px);height:calc(var(--sw)*4.5 + 58px);overflow:hidden;background:#050505;
+.cplate{display:grid;place-items:center;padding:6px 0 7px;margin:0 -4px 8px;background:#1a1817;box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
+  font:400 clamp(16px,2.6dvh,22px)/1.05 Anton,Oswald,Impact,sans-serif;letter-spacing:.08em;text-align:center;color:#dcd6ca}
+.mouth{position:relative;width:calc(var(--sw) + 24px);height:calc(var(--sw)*4.5 + 44px);overflow:hidden;background:#050505;
   box-shadow:inset 0 10px 16px rgba(0,0,0,.95),inset 0 0 0 3px #0a0908,0 1px 0 rgba(255,255,255,.08)}
 .mouth::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#1f1d1c;box-shadow:0 -2px 4px rgba(0,0,0,.7)}
-.mouth .feed{position:absolute;left:14px;right:14px;bottom:10px;top:auto;z-index:1}
-.flaps{position:absolute;left:0;right:0;top:0;height:40px;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;pointer-events:none;perspective:200px}
+.mouth .feed{position:absolute;left:12px;right:12px;bottom:10px;top:auto;z-index:1}
+.flaps{position:absolute;left:0;right:0;top:0;height:28px;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;pointer-events:none;perspective:200px}
 .flaps i{background:#121212;border-right:1px solid #1e1e1e;transform-origin:top}
 .feed.print~.flaps i{animation:flap 1.3s ease-out 3.4s both}
 .feed.print~.flaps i:nth-child(odd){animation-delay:3.46s}
 @keyframes flap{0%{transform:none}20%{transform:rotateX(55deg)}45%{transform:rotateX(-18deg)}70%{transform:rotateX(8deg)}100%{transform:none}}
-.quote{flex:none;max-width:300px;margin:12px auto 0;font:700 12.5px/1.45 var(--type);color:#f3ead6;text-align:center;text-wrap:balance;opacity:.92}
+.quote{flex:none;max-width:300px;margin:10px auto 0;font:700 12.5px/1.45 var(--type);color:#f3ead6;text-align:center;text-wrap:balance;opacity:.92}
 #stripScr #tip3{font-size:8.5px;letter-spacing:.14em;margin-top:8px}
 .pens{position:absolute;inset:0;pointer-events:none;z-index:2}
 .pens i{position:absolute;width:clamp(12px,16%,20px);aspect-ratio:1;border-radius:50%;background:#f3ead6;color:#111;display:grid;place-items:center;opacity:.42;animation:penin .6s ease-out both}
@@ -246,12 +247,14 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 </section>
 
 <section class="scr" id="stripScr" hidden>
+  <div class="slotarea">
   <div class="chute">
     <div class="cplate">PHOTOS<br>HERE</div>
     <div class="mouth">
       <div class="feed" id="feed"><img id="out" alt="Your photobooth strip"><div class="pens" id="pens" aria-hidden="true"></div></div>
       <div class="flaps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
+  </div>
   </div>
   <p class="quote after">Because someday, the photographs we take today will become the echoes of our yesterdays_</p>
   <div class="row after">
@@ -278,7 +281,7 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.19';
+const VERSION='3.20';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
