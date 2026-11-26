@@ -28,7 +28,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
 .booth{order:2;display:flex;flex-direction:column;align-items:center}
 .slot{width:min(100%,300px);height:22px;background:#161214;border-radius:6px;box-shadow:inset 0 4px 6px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.15)}
-#out{width:min(78%,240px);margin-top:-10px;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.4);transform-origin:top;background:#fff}
+#out{width:min(78%,240px);margin-top:-10px;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.4);transform-origin:top;background:#fff;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .drop{animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes drop{from{transform:translateY(-40px) scaleY(.6);opacity:.4}}
 .msg{margin:10px 0 0;font-size:14px;text-align:center;min-height:1.5em}
@@ -93,7 +93,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
       <div class="slot" aria-hidden="true"></div>
       <img id="out" alt="Your photobooth strip">
       <button class="btn white" id="saveBtn" type="button">Save strip</button>
-      <p class="msg" id="msg"></p>
+      <p class="msg" id="msg">Tap a photo on the strip to move or zoom it.</p>
     </div>
 
     <div class="panel">
@@ -152,7 +152,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.6';
+const VERSION='1.7';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -283,7 +283,7 @@ function tinted(col){
   const x=t.getContext('2d');x.drawImage(LOGO,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,t.width,t.height);
   return tintCache[col]=t;
 }
-const cv=document.createElement('canvas');const K=1.6;
+const cv=document.createElement('canvas');const K=1.6;let LAY=null;
 function tone(ctx,x,y,w,h){
   if(S.filter=='colour')return;
   x=Math.round(x*K);y=Math.round(y*K);w=Math.round(w*K);h=Math.round(h*K);
@@ -324,6 +324,7 @@ async function draw(quiet){
   if(!ready){try{await LOGO.decode();}catch(e){}try{await document.fonts.load('34px "Special Elite"');}catch(e){}ready=true;}
   const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=430;
   const H=pad+S.n*fh+(S.n-1)*gap+foot;
+  LAY={W,H,pad,gap,fw,fh};
   cv.width=Math.round(W*K);cv.height=Math.round(H*K);
   const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);c.imageSmoothingQuality='high';
   const [bg,fg]=COLOURS[S.colour];
@@ -357,6 +358,18 @@ async function draw(quiet){
   out.src=cv.toDataURL('image/jpeg',.9);
   if(!quiet){out.classList.remove('drop');void out.offsetWidth;out.classList.add('drop');}
 }
+
+/* ---------- tap the strip to adjust ---------- */
+out.addEventListener('click',e=>{
+  if(!LAY)return;
+  const r=out.getBoundingClientRect(),k=LAY.W/r.width;
+  const x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
+  if(x<LAY.pad||x>LAY.pad+LAY.fw)return;
+  const i=Math.floor((y-LAY.pad)/(LAY.fh+LAY.gap));
+  if(i<0||i>=S.n||y-LAY.pad-i*(LAY.fh+LAY.gap)>LAY.fh)return;
+  if(S.imgs[i])openEd(i);
+  else{const inp=document.querySelector(`.shot input[data-i="${i}"]`);if(inp)inp.click();}
+});
 
 /* ---------- saving ---------- */
 $('saveBtn').addEventListener('click',()=>{

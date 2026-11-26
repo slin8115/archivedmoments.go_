@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.7 — 26 Nov 2026
+- Tap any photo on the big strip to open the adjust screen (move and zoom); tap an empty frame to add a photo
+
 ## v1.6 — 26 Nov 2026
 - Home-screen name is now am.go_ (the app heading still says archivedmoments.go_)
 
