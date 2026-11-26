@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.9 — 26 Nov 2026
+- New PHOTOS HERE output slot based on your reference: riveted dark metal frame, painted plate, dark opening with rubber flaps
+- The strip feeds down slowly inside the slot while printing, then drops the last bit, swinging the flaps, and lands with a small bounce
+- Drop thunk now lines up with the landing
+
 ## v2.8 — 26 Nov 2026
 - Gentle retouch on every photo: softens small blemishes, spots and uneven skin texture while keeping eyes, lashes, lips and hair sharp
 - Only affects skin mid-tones and only faint, low-contrast marks (softened by half at most); film grain and vintage look are applied on top so it stays natural

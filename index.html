@@ -100,13 +100,33 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 /* outside: PHOTOS HERE output slot on the wood */
 #stripScr{background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.05) 2px 5px,transparent 5px 11px),var(--wood);
   align-items:center;padding:16px 30px 20px 12px}
-.outlet{width:min(80%,290px);margin-top:6px}
-.outlet .label{display:grid;place-items:center;padding:6px 0;margin-bottom:10px;background:var(--cream);font:400 17px/1.05 Anton,Oswald,Impact,sans-serif;letter-spacing:.08em;text-align:center;color:#111}
-.slot{height:20px;background:#030303;border-radius:3px;box-shadow:inset 0 5px 7px #000}
-.feed{position:relative;width:min(64%,240px);margin-top:-10px;overflow:hidden;padding:0 0 30px;margin-bottom:-30px}
-#out{display:block;width:100%;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.6);cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.feed.print #out{animation:emerge 5s cubic-bezier(.35,.05,.45,1) both,develop 7s ease-out both}
-@keyframes emerge{0%{transform:translateY(-101%)}8%{transform:translateY(-97%)}100%{transform:none}}
+.chute{--sw:min(30vw,128px);position:relative;margin-top:8px;padding:18px 26px 22px;border-radius:6px;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.06),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),linear-gradient(160deg,#34312e,#1b1918 60%,#121110);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 4px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.55),0 0 0 2px #0b0a09}
+/* rivets: corners, mid-sides */
+.chute::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;
+  --r:radial-gradient(circle,#cfcac2 0 1.6px,#6f6a64 2.6px,#2a2725 3.6px,transparent 4.4px);
+  background:var(--r) 12px 10px/10px 10px no-repeat,var(--r) calc(100% - 12px) 10px/10px 10px no-repeat,var(--r) 50% 7px/10px 10px no-repeat,
+    var(--r) 12px calc(100% - 10px)/10px 10px no-repeat,var(--r) calc(100% - 12px) calc(100% - 10px)/10px 10px no-repeat,var(--r) 50% calc(100% - 7px)/10px 10px no-repeat,
+    var(--r) 9px 55%/10px 10px no-repeat,var(--r) calc(100% - 9px) 55%/10px 10px no-repeat}
+.cplate{display:grid;place-items:center;padding:10px 0 12px;margin:0 -6px 10px;border-radius:3px;
+  background:linear-gradient(#2a2725,#1d1b1a);box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06);
+  font:400 22px/1.05 Anton,Oswald,Impact,sans-serif;letter-spacing:.07em;text-align:center;color:#d9d3c7;text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12);opacity:.92}
+.mouth{position:relative;width:calc(var(--sw) + 26px);height:calc(var(--sw)*4.5 + 64px);overflow:hidden;border-radius:2px;background:#040404;
+  box-shadow:inset 0 10px 18px rgba(0,0,0,.95),inset 0 0 0 3px #0a0908,0 1px 0 rgba(255,255,255,.08)}
+.mouth::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(#2c2927,#141211);box-shadow:0 -2px 4px rgba(0,0,0,.7)}
+.feed{position:absolute;left:13px;right:13px;bottom:10px;z-index:1}
+#out{display:block;width:100%;border-radius:1px;box-shadow:0 6px 14px rgba(0,0,0,.8);cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+/* rubber flaps hanging at the top of the opening */
+.flaps{position:absolute;left:0;right:0;top:0;height:54px;z-index:2;transform-origin:top;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;pointer-events:none}
+.flaps i{background:linear-gradient(90deg,#0b0b0b,#1d1d1d 40%,#0e0e0e 70%,#060606);box-shadow:inset 0 -4px 6px rgba(255,255,255,.04);border-radius:0 0 2px 2px;transform-origin:top}
+/* slow feed while printing, then the drop through the flaps with a little bounce */
+.feed.print #out{animation:drop 5s linear both,develop 7s ease-out both}
+@keyframes drop{0%{transform:translateY(calc(-100% - 70px))}72%{transform:translateY(calc(-45% - 40px));animation-timing-function:cubic-bezier(.5,0,1,1)}
+  86%{transform:translateY(2%)}91%{transform:translateY(-1.2%)}95%{transform:translateY(.4%)}100%{transform:none}}
+.feed.print~.flaps i{animation:flap 1.4s ease-out 3.5s both}
+.feed.print~.flaps i:nth-child(2){animation-delay:3.55s}.feed.print~.flaps i:nth-child(3){animation-delay:3.6s}.feed.print~.flaps i:nth-child(4){animation-delay:3.52s}
+@keyframes flap{0%{transform:none}20%{transform:rotateX(55deg) skewX(4deg)}45%{transform:rotateX(-18deg)}70%{transform:rotateX(8deg)}100%{transform:none}}
 @keyframes develop{0%{filter:brightness(2.4) contrast(.25)}55%{filter:brightness(1.6) contrast(.55)}100%{filter:none}}
 #stripScr .tip{color:#f0e2c8}
 .after{transition:opacity .6s}.after.wait{opacity:0;pointer-events:none}
@@ -129,7 +149,8 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 .eb{position:relative;min-height:52px;border-radius:6px;border:1.5px solid #4a4540;background:transparent;color:#f3ead6;font:700 15px Manrope;overflow:hidden;cursor:pointer;display:grid;place-items:center}
 .eb.main{background:var(--cream);color:#111;border-color:var(--cream)}
 .eb input{position:absolute;inset:0;opacity:0;font-size:16px}
-@media(prefers-reduced-motion:reduce){.feed.print #out,.steps i.next,.steps.printing i{animation:none}#flash{transition:none}}
+.flaps{perspective:200px}
+@media(prefers-reduced-motion:reduce){.feed.print~.flaps i,.feed.print #out,.steps i.next,.steps.printing i{animation:none}#flash{transition:none}}
 </style>
 </head>
 <body>
@@ -165,8 +186,13 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 </section>
 
 <section class="scr" id="stripScr" hidden>
-  <div class="outlet metal"><div class="label">PHOTOS<br>HERE</div><div class="slot" aria-hidden="true"></div></div>
-  <div class="feed" id="feed"><img id="out" alt="Your photobooth strip"></div>
+  <div class="chute">
+    <div class="cplate">PHOTOS<br>HERE</div>
+    <div class="mouth">
+      <div class="feed" id="feed"><img id="out" alt="Your photobooth strip"></div>
+      <div class="flaps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
   <p class="tip after" id="tip2">Tap a photo on the strip to move or zoom it.</p>
   <div class="row after">
     <button class="bb up" id="againBtn" type="button">New strip</button>
@@ -192,7 +218,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='2.8';
+const VERSION='2.9';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -466,8 +492,8 @@ async function finish(){
   $('booth').hidden=true;$('stripScr').hidden=false;scrollTo(0,0);
   void feed.offsetWidth;feed.classList.add('print');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce)printSound(5);
-  await sleep(reduce?300:5200);
+  if(!reduce)printSound(4.3);           // thunk lands with the drop (86% of 5s)
+  await sleep(reduce?300:5300);
   after.forEach(el=>el.classList.remove('wait'));
 }
 out.addEventListener('click',e=>{
