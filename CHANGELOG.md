@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.18 — 26 Nov 2026
+- Adjusting (move/zoom) is only for uploaded photos; photos taken with the booth camera print as they are, like a real booth
+- After the strip prints, each uploaded photo shows a tiny pencil in its corner, kept faint like a watermark (screen only, never on the saved strip or print)
+- Removed "Tap a photo to adjust it" from the bottom note
+
 ## v3.17 — 26 Nov 2026
 - Footer on both screens: version number (just vX.Y) in the bottom-left corner, "Created with love: @archivedmoments.pr" on the right, linking to the public Instagram (opens in Safari / Instagram)
 - Background fallback colour (page, manifest, theme) set to the wood's average tone so any edge iOS paints outside the page blends in
