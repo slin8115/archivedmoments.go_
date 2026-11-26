@@ -283,7 +283,7 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.23';
+const VERSION='3.24';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -486,7 +486,7 @@ addEventListener('resize',()=>{if(ei>=0)redrawEd();});
 /* ---------- the strip (fixed design) ---------- */
 // brand marks cut from the identity page: classic spade + am_ in the brand typewriter face
 const LOGO=new Image();LOGO.src='spade.png';
-const AM=new Image();AM.src='am.png';
+const AM=new Image();AM.src='wordmark.png';   // archivedmoments_ from the primary logo
 const whiteCache=new Map();
 function white(img){
   if(whiteCache.has(img))return whiteCache.get(img);const t=document.createElement('canvas');t.width=img.naturalWidth;t.height=img.naturalHeight;
@@ -556,14 +556,14 @@ async function draw(){
     c.drawImage(t,x,y,fw,fh);
     vintage(c,Math.round(x*K),Math.round(y*K),Math.round(fw*K),Math.round(fh*K));
   }
-  // minimal footer: spade with am_ next to it, bottom-right corner
-  const midY=H-foot/2+8;
+  // footer: spade + archivedmoments_ wordmark, bottom-right corner, right edge lined up with the photos
+  const midY=H-foot/2+6;
   if(AM.naturalWidth&&LOGO.naturalWidth){
-    const ah=46,aw=ah*AM.naturalWidth/AM.naturalHeight;          // am_ (underscore sits below the letters)
-    const sh=40,sw=sh*LOGO.naturalWidth/LOGO.naturalHeight;
+    const ah=26,aw=ah*AM.naturalWidth/AM.naturalHeight;            // wordmark (underscore sits at the baseline)
+    const sh=34,sw=sh*LOGO.naturalWidth/LOGO.naturalHeight;
     const ax=W-pad-aw,ay=midY-ah/2;
     c.drawImage(white(AM),ax,ay,aw,ah);
-    c.drawImage(white(LOGO),ax-14-sw,ay+ah*.72-sh,sw,sh);       // spade bottom lines up with the letters' baseline
+    c.drawImage(white(LOGO),ax-12-sw,ay+ah*.86-sh,sw,sh);        // spade base on the letters' baseline
   }
   out.src=cv.toDataURL('image/jpeg',.9);
 }

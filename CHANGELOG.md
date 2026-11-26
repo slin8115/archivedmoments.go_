@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.24 — 26 Nov 2026
+- Strip mark is now the spade with archivedmoments_ next to it, bottom-right corner, right edge lined up with the photos; wordmark cut from the primary logo in the brand book (wordmark.png)
+
 ## v3.23 — 26 Nov 2026
 - Quote above Save strip is smaller (10.5px) and set on two lines, with more space between it and the slot
 
