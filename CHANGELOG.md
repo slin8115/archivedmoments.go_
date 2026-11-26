@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.1 — 26 Nov 2026
+- Real photobooth session: tap Start once and the booth takes all 4 photos on its own
+- 5-second countdown with beeps before each photo, flash and shutter, short pause, then the next one
+- Screen shows which photo and pose is coming (Photo 2 of 4: Smile!); strip prints automatically after the 4th
+- Take photo button renamed Start
+
 ## v3.0 — 26 Nov 2026
 - New print look matching the classic booth reference: neutral black & white (no warm/sepia tint), bright flash whites, deep inky blacks, stronger S-curve contrast
 - Lighter vignette and finer grain; slightly crisper photos

@@ -163,7 +163,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
       <div class="led" id="led" aria-hidden="true"></div>
       <div class="metal"><div class="glass">
         <video id="video" playsinline muted autoplay></video>
-        <div id="idle">Tap Take photo to turn on the camera.</div>
+        <div id="idle">Tap Start. The booth takes 4 photos with a 5-second countdown each.</div>
         <div id="cd"></div>
       </div></div>
     </div>
@@ -172,7 +172,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
     <div class="btns">
       <button class="bb take" id="takeBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        Take photo
+        Start
       </button>
       <label class="bb up" id="upBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
@@ -218,10 +218,10 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.0';
+const VERSION='3.1';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
-const N=4,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
+const N=4,COUNT=5,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
 const $=id=>document.getElementById(id);
 const S={imgs:Array(N).fill(null)};
 const tip=$('tip'),out=$('out');
@@ -314,7 +314,7 @@ async function camOn(){
     $('idle').hidden=false;$('idle').textContent='Camera is off. Allow camera access for this app in Settings, or use Upload photo.';return false;
   }
 }
-function camOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;$('idle').hidden=false;$('idle').textContent='Tap Take photo to turn on the camera.';}
+function camOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;$('idle').hidden=false;$('idle').textContent='Tap Start. The booth takes 4 photos with a 5-second countdown each.';}
 function grab(){
   const vw=video.videoWidth,vh=video.videoHeight,tw=vw,th=vh;
   const c=document.createElement('canvas');c.width=Math.round(tw);c.height=Math.round(th);
@@ -323,22 +323,26 @@ function grab(){
   return load(c.toDataURL('image/jpeg',.95));
 }
 function lock(on){busy=on;$('takeBtn').disabled=on;$('upBtn').classList.toggle('off',on);}
+// one tap runs the whole session like a real booth: 5-second countdown, flash, repeat until the strip is full
 $('takeBtn').addEventListener('click',async()=>{
   audio(); // unlock sound inside the tap
   if(busy||nextFree()<0)return;
   lock(true);tip.textContent='Look into the window…';
   if(!(await camOn())){lock(false);renderLights();return;}
-  await sleep(350);
-  $('led').classList.add('on');
-  for(const n of [3,2,1]){cd.textContent=n;beep();await sleep(850);}
-  $('led').classList.remove('on');
-  cd.textContent='';
-  const i=nextFree();
-  flashOn();await sleep(550);            // give the camera a moment in the light
-  const im=await grab();snapSound();
-  await sleep(120);flashOff();
-  S.imgs[i]=im;lock(false);renderLights();
-  if(nextFree()<0)finish();
+  await sleep(600);
+  while(nextFree()>=0){
+    const i=nextFree();
+    tip.textContent=`Photo ${i+1} of ${N}: ${POSES[i]}!`;
+    $('led').classList.add('on');
+    for(let n=COUNT;n>=1;n--){cd.textContent=n;beep();await sleep(900);}
+    $('led').classList.remove('on');cd.textContent='';
+    flashOn();await sleep(550);            // give the camera a moment in the light
+    const im=await grab();snapSound();
+    await sleep(120);flashOff();
+    S.imgs[i]=im;renderLights();
+    if(nextFree()>=0){tip.textContent='Next one coming up…';await sleep(900);}
+  }
+  lock(false);finish();
 });
 $('upIn').addEventListener('change',async e=>{
   audio();
