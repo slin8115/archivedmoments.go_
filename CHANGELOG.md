@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.12 — 26 Nov 2026
+- While the strip is printing, the photo borders in the counter blink in forest green (brand heritage green #18352F) instead of red
+
 ## v3.11 — 26 Nov 2026
 - App icon is now a white spade on soft black; home-screen name is am_
 - Strip screen buttons, option E: Save strip as a full-width cream button on top, New strip and 4×6 print as black buttons underneath; flat, no gradients
