@@ -11,125 +11,160 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="am.go_">
-<meta name="theme-color" content="#0e0d0d">
+<meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Special+Elite&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* You are sitting inside the booth, facing the camera panel:
-   flash bar on top, camera window in the middle, frame lights, two big buttons.
-   Fixed look: black strip, vintage black & white, 4 frames, spade logo. */
-:root{--panel:#151313;--metal:#232020;--edge:#0a0909;--ink:#f3efe9;--dim:#8d8580;--red:#8e0f24}
+/* archivedmoments_ photobooth, Sydney. Brand board: soft black #111111, warm wood #6B4A2F,
+   heritage green #18352F, deep burgundy #5A2028, aged cream panels, matte black riveted metal,
+   illuminated PHOTOS sign, typewriter wordmark. Booth screen = inside front panel; strip screen = outside output slot. */
+:root{--black:#111111;--wood:#6B4A2F;--green:#18352F;--burg:#5A2028;--cream:#ece3cf;--cream2:#e2d6bd;--ink:#1a1714;--muted:#6f6455}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{background:#0e0d0d;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;
+html,body{margin:0;min-height:100%}
+body{background:var(--black);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-/* curtain slivers at the edges of your vision */
-body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:14px;z-index:1;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#5c0716 0 4px,#8e0f24 4px 9px,#6d0a1b 9px 14px);box-shadow:0 0 24px rgba(0,0,0,.8)}
-body::before{left:0}body::after{right:0}
-.scr{min-height:100dvh;max-width:560px;margin:0 auto;padding:14px 26px 22px;display:flex;flex-direction:column;align-items:center}
+/* red curtain hanging at the right of the booth */
+body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#3c1117 0 3px,#5A2028 3px 8px,#743039 8px 11px,#4a161d 11px 16px);box-shadow:-6px 0 14px rgba(0,0,0,.55)}
+.scr{min-height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
 .scr[hidden]{display:none}
 
-/* camera panel */
-.flashbar{width:72%;height:20px;border-radius:10px;margin:6px 0 16px;
-  background:linear-gradient(#2c2828,#141212);box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
-.flashbar::after{content:"";position:absolute;inset:5px 10px;border-radius:6px;background:repeating-linear-gradient(90deg,#3a3535 0 3px,#2b2727 3px 6px)}
-.flashbar.go{background:#fff;box-shadow:0 0 70px 20px rgba(255,255,255,.9)}
-.flashbar.go::after{background:#fff}
-.bezel{width:100%;padding:14px;border-radius:26px;background:linear-gradient(160deg,#2a2626,#121010);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.07),inset 0 -3px 8px rgba(0,0,0,.7),0 14px 30px rgba(0,0,0,.6)}
-.glass{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#050505;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
-.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 40%);pointer-events:none}
-#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(1.15) brightness(1.15)}
-#idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--dim);font:15px "Special Elite","Courier New",monospace}
-#idle[hidden]{display:none}
-#cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(34vw,170px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7);pointer-events:none}
-.plate{margin:16px 0 4px;padding:6px 16px;border-radius:6px;background:linear-gradient(#2a2626,#1a1717);
-  font:15px "Special Elite","Courier New",monospace;color:#cfc8c0;letter-spacing:.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px #000}
-.lights{display:flex;gap:14px;margin:12px 0 4px}
-.lights i{width:58px;aspect-ratio:4/3;border-radius:6px;background:#0b0a0a center/cover no-repeat;border:2px solid #2e2a2a;
-  display:grid;place-items:center;font:normal 800 14px Manrope;color:#4d4646;cursor:pointer}
-.lights i.on{border-color:#f3efe9;color:transparent;box-shadow:0 0 12px rgba(255,255,255,.25)}
-.lights i.next{border-color:#8e0f24;color:#e9a3ae;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 14px rgba(200,30,60,.6)}}
-.tip{min-height:1.5em;margin:8px 0 0;font-size:14px;color:var(--dim);text-align:center}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:auto;padding-top:18px}
-.bb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;border-radius:20px;border:0;
-  font:800 17px Manrope;cursor:pointer;overflow:hidden;transition:transform .08s}
-.bb:active{transform:scale(.97)}
-.bb svg{width:28px;height:28px}
-.bb.take{background:radial-gradient(circle at 50% 30%,#c4173a,#7d0b1f);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 0 #4a0613,0 10px 20px rgba(0,0,0,.5)}
-.bb.up{background:linear-gradient(#f3efe9,#d9d2c9);color:#111;box-shadow:inset 0 2px 0 #fff,0 6px 0 #8f877e,0 10px 20px rgba(0,0,0,.5)}
-.bb input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
-.bb:disabled,.bb.off{opacity:.5;pointer-events:none}
-.bb:focus-visible,.bb:focus-within{outline:3px solid #fff;outline-offset:3px}
-.ver{margin:16px 0 0;font:12px "Special Elite","Courier New",monospace;color:#5f5853;text-align:center}
+/* riveted matte black metal */
+.metal{padding:11px;border-radius:4px;
+  background:radial-gradient(circle,#8a8580 0 1.3px,#2a2826 1.9px,transparent 2.6px) -8px -8px/24px 24px,linear-gradient(160deg,#2b2927,#121110);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.45)}
 
-/* strip screen */
-.slot{width:min(86%,300px);height:22px;margin-top:10px;background:#050505;border-radius:6px;box-shadow:inset 0 4px 6px #000,0 2px 0 rgba(255,255,255,.08)}
-/* the strip feeds out from under the slot: the box clips it until it emerges */
-.feed{position:relative;width:min(66%,250px);margin-top:-8px;overflow:hidden;padding:0 0 30px;margin-bottom:-30px}
-#out{display:block;width:100%;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.7);cursor:pointer;
-  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+/* illuminated PHOTOS sign: also the flash */
+.signwrap{padding:14px 26px 0 8px}
+.sign{position:relative;display:grid;place-items:center;height:76px;border-radius:2px;
+  background:radial-gradient(ellipse at 50% 50%,#fff8e6,#efe0bd 70%,#d9c59a);box-shadow:inset 0 0 18px rgba(120,80,20,.35),0 0 24px rgba(255,230,170,.25);transition:box-shadow .3s,background .3s}
+.sign span{font:400 46px/1 Anton,Oswald,Impact,sans-serif;letter-spacing:.08em;color:#111;transform:scaleY(1.05)}
+.sign.go,.signwrap.go .sign{background:#fff;box-shadow:inset 0 0 10px #fff,0 0 90px 40px rgba(255,250,235,.95)}
+
+/* cream front panel */
+.panel{flex:1;display:flex;flex-direction:column;align-items:center;margin:12px 26px 0 8px;padding:18px 16px 18px;
+  background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 50%),radial-gradient(circle at 80% 90%,rgba(120,90,40,.12),transparent 55%),var(--cream);
+  border-radius:2px;box-shadow:inset 0 0 40px rgba(110,80,30,.18)}
+.eyes{display:flex;align-items:center;gap:10px;width:100%;font:9px "Special Elite","Courier New",monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.eyes b{flex:1;height:1px;background:#bfb29a}
+.cam{width:100%;position:relative}
+.led{position:absolute;top:-1px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#4a1015;box-shadow:inset 0 1px 2px #000;z-index:2;transform:translateY(-140%)}
+.led.on{background:#ff2a3d;box-shadow:0 0 12px 3px rgba(255,40,60,.8)}
+.glass{position:relative;aspect-ratio:4/3;overflow:hidden;background:#050505;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}
+.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.09),transparent 40%);pointer-events:none}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(1.15) brightness(1.15)}
+#idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#9a9188;font:15px "Special Elite","Courier New",monospace}
+#idle[hidden]{display:none}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(30vw,150px)/1 Anton,Oswald,Impact,sans-serif;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7);pointer-events:none}
+
+/* instruction panel = frame counter */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:16px;border:1.5px solid #2b2622;border-radius:2px}
+.steps i{position:relative;font-style:normal;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-right:1.5px solid #2b2622;background:center/cover no-repeat;cursor:pointer;color:var(--ink)}
+.steps i:last-child{border-right:0}
+.steps i b{font:400 20px/1 Anton,Oswald,Impact,sans-serif}
+.steps i small{font:11px "Special Elite","Courier New",monospace;color:var(--muted)}
+.steps i.on{color:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.steps i.on b,.steps i.on small{visibility:hidden}
+.steps i.next{background-color:rgba(90,32,40,.12);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{background-color:rgba(90,32,40,.28)}}
+.steps.printing i.on{animation:blink 1s steps(2) infinite}
+.steps.printing i:nth-child(2){animation-delay:.25s}.steps.printing i:nth-child(3){animation-delay:.5s}.steps.printing i:nth-child(4){animation-delay:.75s}
+@keyframes blink{50%{box-shadow:inset 0 0 0 3px var(--burg);opacity:.75}}
+.tip{min-height:1.5em;margin:10px 0 0;font:14px "Special Elite","Courier New",monospace;color:var(--muted);text-align:center}
+
+/* control buttons */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:auto;padding-top:16px}
+.bb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border-radius:6px;
+  border:3px solid #141210;font:700 15px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;overflow:hidden;
+  color:#f3ead6;transition:transform .08s,filter .08s}
+.bb:active{transform:translateY(2px);filter:brightness(1.1)}
+.bb svg{width:26px;height:26px}
+.bb.take{background:linear-gradient(#6d2731,var(--burg) 55%,#45161d);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #0c0b0a}
+.bb.up{background:linear-gradient(#22463f,var(--green) 55%,#10251f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 #0c0b0a}
+.bb input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
+.bb:disabled,.bb.off{opacity:.55;pointer-events:none}
+.bb:focus-visible,.bb:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+
+/* wordmark */
+.brand{margin-top:18px;text-align:center;color:var(--ink)}
+.brand b{display:block;font:400 22px/1.1 "Special Elite","Courier New",monospace}
+.brand span{display:block;margin-top:4px;font:600 10px Manrope,sans-serif;letter-spacing:.32em}
+
+/* wood panelling */
+.wood{margin:0 26px 0 8px;padding:14px 0 18px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.05) 2px 5px,transparent 5px 11px),var(--wood);
+  box-shadow:inset 0 6px 10px rgba(0,0,0,.35)}
+.ver{margin:0;font:11px "Special Elite","Courier New",monospace;color:#e5d4b8;opacity:.75;text-align:center}
+
+/* outside: PHOTOS HERE output slot on the wood */
+#stripScr{background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.05) 2px 5px,transparent 5px 11px),var(--wood);
+  align-items:center;padding:16px 30px 20px 12px}
+.outlet{width:min(80%,290px);margin-top:6px}
+.outlet .label{display:grid;place-items:center;padding:6px 0;margin-bottom:10px;background:var(--cream);font:400 17px/1.05 Anton,Oswald,Impact,sans-serif;letter-spacing:.08em;text-align:center;color:#111}
+.slot{height:20px;background:#030303;border-radius:3px;box-shadow:inset 0 5px 7px #000}
+.feed{position:relative;width:min(64%,240px);margin-top:-10px;overflow:hidden;padding:0 0 30px;margin-bottom:-30px}
+#out{display:block;width:100%;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.6);cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .feed.print #out{animation:emerge 5s cubic-bezier(.35,.05,.45,1) both,develop 7s ease-out both}
 @keyframes emerge{0%{transform:translateY(-101%)}8%{transform:translateY(-97%)}100%{transform:none}}
 @keyframes develop{0%{filter:brightness(2.4) contrast(.25)}55%{filter:brightness(1.6) contrast(.55)}100%{filter:none}}
+#stripScr .tip{color:#f0e2c8}
 .after{transition:opacity .6s}.after.wait{opacity:0;pointer-events:none}
-.lights.printing i.on{animation:blink 1s steps(2) infinite}
-.lights.printing i:nth-child(2){animation-delay:.25s}.lights.printing i:nth-child(3){animation-delay:.5s}.lights.printing i:nth-child(4){animation-delay:.75s}
-@keyframes blink{50%{border-color:#8e0f24;box-shadow:0 0 14px rgba(200,30,60,.6)}}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:20px}
 .row .bb{min-height:64px;flex-direction:row}
+#stripScr .ver{margin-top:16px}
 
 /* flash + adjust */
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:80;transition:opacity .45s ease-out}
 #flash.go{opacity:1;transition:none}
-#flash.hold{background:#fff;z-index:80}
-#ed{position:fixed;inset:0;background:#0b0a0a;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#ed{position:fixed;inset:0;background:#0e0d0c;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #ed.on{display:flex}
 .edf{position:relative;width:min(100%,560px);aspect-ratio:4/3;background:#111;touch-action:none;overflow:hidden}
 #edc{position:absolute;inset:0;width:100%;height:100%;filter:grayscale(1)}
-.edtop{margin:0 0 14px;color:#fff;font:600 16px Manrope;text-align:center;padding:0 20px}
-.zoom{display:flex;align-items:center;gap:12px;width:min(90%,420px);margin-top:18px;color:#fff;font:600 15px Manrope}
-.zoom input{flex:1;height:44px;accent-color:#fff}
+.edtop{margin:0 0 14px;color:#f3ead6;font:15px "Special Elite","Courier New",monospace;text-align:center;padding:0 20px}
+.zoom{display:flex;align-items:center;gap:12px;width:min(90%,420px);margin-top:18px;color:#f3ead6;font:600 15px Manrope}
+.zoom input{flex:1;height:44px;accent-color:#ece3cf}
 .edrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(92%,440px);margin-top:20px}
-.eb{position:relative;min-height:52px;border-radius:14px;border:1.5px solid #444;background:transparent;color:#fff;font:800 16px Manrope;overflow:hidden;cursor:pointer;display:grid;place-items:center}
-.eb.main{background:#f3efe9;color:#111;border-color:#f3efe9}
+.eb{position:relative;min-height:52px;border-radius:6px;border:1.5px solid #4a4540;background:transparent;color:#f3ead6;font:700 15px Manrope;overflow:hidden;cursor:pointer;display:grid;place-items:center}
+.eb.main{background:var(--cream);color:#111;border-color:var(--cream)}
 .eb input{position:absolute;inset:0;opacity:0;font-size:16px}
-@media(prefers-reduced-motion:reduce){.feed.print #out,.lights i.next,.lights.printing i{animation:none}#flash{transition:none}}
+@media(prefers-reduced-motion:reduce){.feed.print #out,.steps i.next,.steps.printing i{animation:none}#flash{transition:none}}
 </style>
 </head>
 <body>
 
 <section class="scr" id="booth">
-  <div class="flashbar" id="bar" aria-hidden="true"></div>
-  <div class="bezel">
-    <div class="glass">
-      <video id="video" playsinline muted autoplay></video>
-      <div id="idle">Tap Take photo to turn on the camera.</div>
-      <div id="cd"></div>
+  <div class="signwrap" id="bar"><div class="metal"><div class="sign"><span>PHOTOS</span></div></div></div>
+  <div class="panel">
+    <div class="eyes" aria-hidden="true">EYE LEVEL<b></b><b></b>EYE LEVEL</div>
+    <div class="cam">
+      <div class="led" id="led" aria-hidden="true"></div>
+      <div class="metal"><div class="glass">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="idle">Tap Take photo to turn on the camera.</div>
+        <div id="cd"></div>
+      </div></div>
     </div>
+    <div class="steps" id="lights" aria-label="Frames"></div>
+    <p class="tip" id="tip">4 poses make a strip.</p>
+    <div class="btns">
+      <button class="bb take" id="takeBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        Take photo
+      </button>
+      <label class="bb up" id="upBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+        Upload photo
+        <input type="file" accept="image/*" multiple id="upIn" aria-label="Upload photos">
+      </label>
+    </div>
+    <div class="brand"><b>archivedmoments_</b><span>PHOTOBOOTH</span></div>
   </div>
-  <div class="plate">archivedmoments.go_</div>
-  <div class="lights" id="lights" aria-label="Frames"></div>
-  <p class="tip" id="tip">4 photos make a strip. Smile.</p>
-  <div class="btns">
-    <button class="bb take" id="takeBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      Take photo
-    </button>
-    <label class="bb up" id="upBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
-      Upload photo
-      <input type="file" accept="image/*" multiple id="upIn" aria-label="Upload photos">
-    </label>
-  </div>
-  <p class="ver" id="ver"></p>
+  <div class="wood"><p class="ver" id="ver"></p></div>
 </section>
 
 <section class="scr" id="stripScr" hidden>
-  <div class="slot" aria-hidden="true"></div>
+  <div class="outlet metal"><div class="label">PHOTOS<br>HERE</div><div class="slot" aria-hidden="true"></div></div>
   <div class="feed" id="feed"><img id="out" alt="Your photobooth strip"></div>
   <p class="tip after" id="tip2">Tap a photo on the strip to move or zoom it.</p>
   <div class="row after">
@@ -154,10 +189,10 @@ body::before{left:0}body::after{right:0}
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='2.2';
+const VERSION='2.3';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
-const N=4,BG='#141414',FG='#f5f5f5';
+const N=4,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
 const $=id=>document.getElementById(id);
 const S={imgs:[null,null,null,null]};
 const tip=$('tip'),out=$('out');
@@ -233,9 +268,9 @@ async function flash(){
 function renderLights(){
   const nx=nextFree();
   $('lights').innerHTML=S.imgs.map((im,i)=>
-    `<i class="${im?'on':''}${i===nx?' next':''}" data-i="${i}" style="${im?`background-image:url(${thumb(im)})`:''}" role="button" aria-label="Frame ${i+1}${im?', tap to adjust':''}">${i+1}</i>`).join('');
+    `<i class="${im?'on':''}${i===nx?' next':''}" data-i="${i}" style="${im?`background-image:url(${thumb(im)})`:''}" role="button" aria-label="Pose ${i+1}${im?', tap to adjust':''}"><b>${i+1}</b><small>${POSES[i]}</small></i>`).join('');
   const left=S.imgs.filter(x=>!x).length;
-  if(!busy)tip.textContent=left===N?'4 photos make a strip. Smile.':left?`${left} to go.`:'Developing…';
+  if(!busy)tip.textContent=left===N?'4 poses make a strip.':left?`${left} to go.`:'Developing…';
 }
 $('lights').addEventListener('click',e=>{const i=e.target.closest('i');if(i&&S.imgs[+i.dataset.i])openEd(+i.dataset.i);});
 
@@ -265,7 +300,9 @@ $('takeBtn').addEventListener('click',async()=>{
   lock(true);tip.textContent='Look into the window…';
   if(!(await camOn())){lock(false);renderLights();return;}
   await sleep(350);
+  $('led').classList.add('on');
   for(const n of [3,2,1]){cd.textContent=n;beep();await sleep(850);}
+  $('led').classList.remove('on');
   cd.textContent='';
   const i=nextFree();
   flashOn();await sleep(550);            // give the camera a moment in the light
@@ -338,7 +375,7 @@ $('edDone').addEventListener('click',closeEd);
 addEventListener('resize',()=>{if(ei>=0)redrawEd();});
 
 /* ---------- the strip (fixed design) ---------- */
-const LOGO=new Image();LOGO.src='logo.png';
+const LOGO=new Image();LOGO.src='spade.png';
 let logoW=null;
 function whiteLogo(){
   if(logoW)return logoW;const t=document.createElement('canvas');t.width=LOGO.naturalWidth;t.height=LOGO.naturalHeight;
@@ -365,8 +402,8 @@ function vintage(ctx,x,y,w,h){
 }
 const cv=document.createElement('canvas'),K=1.6;let LAY=null,ready=false;
 async function draw(){
-  if(!ready){try{await LOGO.decode();}catch(e){}ready=true;}
-  const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=430,H=pad+N*fh+(N-1)*gap+foot;
+  if(!ready){try{await LOGO.decode();}catch(e){}try{await document.fonts.load('40px "Special Elite"');}catch(e){}ready=true;}
+  const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=330,H=pad+N*fh+(N-1)*gap+foot;
   LAY={W,H,pad,gap,fw,fh};
   cv.width=Math.round(W*K);cv.height=Math.round(H*K);
   const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);c.imageSmoothingQuality='high';
@@ -380,10 +417,13 @@ async function draw(){
     c.drawImage(t,x,y,fw,fh);
     vintage(c,Math.round(x*K),Math.round(y*K),Math.round(fw*K),Math.round(fh*K));
   }
+  // minimal footer: the spade, centred, and am.go_ in the bottom-right corner
   if(LOGO.naturalWidth){
-    const lw=Math.min(fw*.62,560),lh=lw*LOGO.naturalHeight/LOGO.naturalWidth;
-    c.drawImage(whiteLogo(),(W-lw)/2,H-foot+(foot-lh)/2,lw,lh);
+    const lh=150,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;
+    c.drawImage(whiteLogo(),(W-lw)/2,H-foot+(foot-lh)/2-10,lw,lh);
   }
+  c.fillStyle=FG;c.globalAlpha=.8;c.font='40px "Special Elite","Courier New",monospace';c.textAlign='right';c.textBaseline='alphabetic';
+  c.fillText('am.go_',W-pad,H-pad+18);c.globalAlpha=1;
   out.src=cv.toDataURL('image/jpeg',.9);
 }
 async function finish(){

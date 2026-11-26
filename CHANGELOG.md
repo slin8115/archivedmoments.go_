@@ -5,6 +5,15 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.3 — 26 Nov 2026
+- Restyled to match the archivedmoments_ brand board
+- Booth screen is the inside front panel: illuminated PHOTOS sign (lights up as the flash), aged cream panel, riveted matte-black metal camera frame with red light during the countdown, eye-level marks, red curtain at the side, wood panelling
+- Frame counter is now a 4-step instruction panel (Pose, Smile, Laugh, Anything) that fills with thumbnails
+- Buttons in brand colours: Take photo in deep burgundy, Upload photo in heritage green
+- Typewriter wordmark with PHOTOBOOTH underneath
+- Strip footer is now minimal: just the spade, with am.go_ small in the bottom-right corner
+- Strip screen is the outside of the booth: wood panel with the black PHOTOS HERE output slot the strip prints from
+
 ## v2.2 — 26 Nov 2026
 - After the 4th photo: a few seconds of "Developing your strip…" in the booth with the frame lights blinking
 - The strip then slowly feeds out of the slot (about 5 seconds) while it develops from white

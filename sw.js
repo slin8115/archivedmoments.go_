@@ -3,7 +3,7 @@
 // The version comes from index.html (sw.js?v=1.0), so you only change it there.
 const VERSION = new URL(location.href).searchParams.get('v') || '0';
 const CACHE = 'archivedmoments-v' + VERSION;
-const FILES = ['./', './index.html', './manifest.json', './logo.png', './icon-180.png', './icon-192.png', './icon-512.png'];
+const FILES = ['./', './index.html', './manifest.json', './logo.png', './spade.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
