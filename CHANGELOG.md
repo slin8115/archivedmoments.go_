@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.5 — 26 Nov 2026
+- New Save 4×6 print button: two copies of the strip side by side on one 4×6 (2400 × 3600 px, 600 dpi), with a dotted cut line down the centre and solid ticks at the top and bottom edges
+- Both strips have identical, even borders (same black border on left, right and top of each strip after cutting)
+- Strip is now exactly 2×6 proportions (1:3), so each half is a true photobooth strip after cutting
+- Printing tip under the buttons
+
 ## v2.4 — 26 Nov 2026
 - Strip footer: the spade now sits right next to am.go_ in the bottom-right corner; shorter footer
 
