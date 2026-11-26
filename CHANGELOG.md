@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.19 — 26 Nov 2026
+- Fix for the brown band at the bottom on the home-screen app: iOS reports a viewport that's short by the status-bar height; the app now measures the real screen height on launch and stretches the wood, curtain and layout to the true bottom
+
 ## v3.18 — 26 Nov 2026
 - Adjusting (move/zoom) is only for uploaded photos; photos taken with the booth camera print as they are, like a real booth
 - After the strip prints, each uploaded photo shows a tiny pencil in its corner, kept faint like a watermark (screen only, never on the saved strip or print)

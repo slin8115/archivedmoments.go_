@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>am_</title>
 <link rel="manifest" href="manifest.json">
+<script>
+/* iOS home-screen apps with a see-through status bar report a viewport that is short by the status-bar height,
+   leaving a band at the bottom. Measure the gap against the real screen height and stretch the page over it. */
+(function(){
+  function fix(){
+    var standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+    var portrait=innerHeight>innerWidth,sh=portrait?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
+    var gap=standalone?Math.max(0,Math.min(80,sh-innerHeight)):0;
+    document.documentElement.style.setProperty('--gap',gap+'px');
+  }
+  fix();addEventListener('resize',fix);addEventListener('orientationchange',function(){setTimeout(fix,300)});
+})();
+</script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,12 +35,12 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 html{background:#5a3e27}
-body{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;background:#5a3e27 url(wood.jpg) 0 0/256px;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;
+body{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * var(--gap,0px));height:auto;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;background:#5a3e27 url(wood.jpg) 0 0/256px;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 /* red curtain hanging at the right of the booth */
-body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:5;pointer-events:none;
+body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));right:0;width:30px;z-index:5;pointer-events:none;
   background:url(curtain.jpg) 0 0/110px 512px repeat;box-shadow:-8px 0 18px rgba(0,0,0,.7)}
-.scr{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:560px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
+.scr{height:calc(100dvh + var(--gap,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:560px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
 .scr[hidden]{display:none}
 
 /* riveted matte black metal */
@@ -265,7 +278,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.18';
+const VERSION='3.19';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
