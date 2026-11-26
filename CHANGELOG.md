@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.26 — 26 Nov 2026
+- Solid black status bar instead of see-through: iOS now gives the home-screen app the full screen, so the band at the bottom is gone (needs re-adding the app to the home screen once)
+- Upload link says how many to pick: "Upload 4 photos", then "Upload 2 more" as frames fill (iPhone doesn't let web apps cap the photo picker)
+- If more photos are picked than there are free frames, the first ones are used and the rest are ignored
+- Dark floor strip now starts right under the cream panel on the booth screen and right under the New strip / 4×6 print buttons on the strip screen
+
 ## v3.25 — 26 Nov 2026
 - Undid the v3.19 stretch: the band below the home-screen app is outside the page, so stretching pushed the version number behind it
 - New dark floor strip (#2a1f17) along the bottom behind the footer, the same colour iOS paints in that band, so they read as one continuous base

@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="am_">
 <meta name="theme-color" content="#2a1f17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +231,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(-
       <button class="shutter" id="takeBtn" type="button" aria-label="Start the photobooth">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
       </button>
-      <label class="uplink" id="upBtn">Upload photos<input type="file" accept="image/*" multiple id="upIn" aria-label="Upload photos"></label>
+      <label class="uplink" id="upBtn"><span id="upTxt">Upload 4 photos</span><input type="file" accept="image/*" multiple id="upIn" aria-label="Upload photos"></label>
     </div>
   </div>
   <div class="wood foot"><a class="ig" href="https://www.instagram.com/archivedmoments.pr/" target="_blank" rel="noopener">Created with love: <span>@archivedmoments.pr</span></a><p class="ver" id="ver"></p></div>
@@ -272,7 +272,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(-
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.25';
+const VERSION='3.26';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -354,6 +354,7 @@ async function flash(){
 
 /* ---------- frame lights ---------- */
 function renderLights(){
+  const left0=S.imgs.filter(x=>!x).length,ut=$('upTxt');if(ut)ut.textContent=left0===N?`Upload ${N} photos`:`Upload ${left0} more`;
   const nx=nextFree(),empty=S.imgs.every(x=>!x),L=$('lights');
   if(empty&&!busy){
     L.classList.add('howto');
@@ -413,12 +414,14 @@ $('upIn').addEventListener('change',async e=>{
   audio();
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
   lock(true);
+  const room=S.imgs.filter(x=>!x).length;let used=0;
   for(const f of files){
-    const i=nextFree();if(i<0)break;
+    const i=nextFree();if(i<0)break;used++;
     let im;try{im=await load(f);im._up=true;}catch(err){continue;}
     softClick();S.imgs[i]=im;renderLights();const cell=$('lights').children[i];if(cell)cell.classList.add('land');await sleep(260);
   }
   lock(false);renderLights();
+  if(files.length>room)tip.textContent=`Used the first ${room} of ${files.length} photos.`;
   if(nextFree()<0)finish();
 });
 
@@ -623,12 +626,13 @@ $('printBtn').addEventListener('click',()=>{
 });
 
 
-// size the floor strip to the footer on the visible screen
-function fitFloor(){const f=[...document.querySelectorAll('.foot')].find(e=>e.offsetParent);if(!f)return;
-  const r=f.getBoundingClientRect(),b=document.body.getBoundingClientRect().bottom;
-  document.documentElement.style.setProperty('--floor',Math.max(40,Math.round(b-r.top+4))+'px');}
+// the dark floor starts right under the cream panel (booth) / under the buttons (strip screen)
+function fitFloor(){
+  const booth=!$('booth').hidden,ref=booth?document.querySelector('.panel'):document.querySelector('#stripScr .row');if(!ref)return;
+  const top=ref.getBoundingClientRect().bottom+(booth?3:10),b=document.body.getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty('--floor',Math.max(30,Math.round(b-top))+'px');}
 addEventListener('resize',fitFloor);new MutationObserver(fitFloor).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
-setTimeout(fitFloor,0);
+setTimeout(fitFloor,0);setTimeout(fitFloor,600);
 /* ---------- start ---------- */
 renderLights();
 const vt=`v${VERSION}`;$('ver').textContent=vt;$('ver2').textContent=vt;
