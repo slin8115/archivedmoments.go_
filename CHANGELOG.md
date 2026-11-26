@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.10 — 26 Nov 2026
+- Strip mark is now the classic spade with am_ next to it, both cut from the brand identity page (exact spade and typewriter lettering, not a substitute font)
+
 ## v3.9 — 26 Nov 2026
 - One continuous wood background behind everything (no seams or colour bands at the bottom)
 - Removed the archivedmoments.go_ / PHOTOBOOTH wordmark from the booth panel
