@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.29 — 26 Nov 2026
+- Strip screen order: "4×6 print = 3 strips…" now sits above the buttons; the "Because someday…" quote sits below the buttons, just above Created with love
+
 ## v3.28 — 26 Nov 2026
 - Fix: spade viewfinder icon on the camera button keeps its true proportions (was squashed on iPhone)
 
