@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.32 — 27 Nov 2026
+- Fix: the camera window no longer changes size when the camera turns on; it's sized from the space available and always fills its metal frame
+- Instructions line and photo counter share one fixed height, so switching between them doesn't resize the camera window
+
 ## v3.31 — 27 Nov 2026
 - Strip: "the echoes of my yesterdays_" typed just under the last photo, lined up with its left edge, in the typewriter face (also on saves and 4×6 prints)
 
