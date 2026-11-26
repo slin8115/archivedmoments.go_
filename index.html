@@ -197,7 +197,7 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 .feed.print~.flaps i{animation:flap 1.3s ease-out 3.4s both}
 .feed.print~.flaps i:nth-child(odd){animation-delay:3.46s}
 @keyframes flap{0%{transform:none}20%{transform:rotateX(55deg)}45%{transform:rotateX(-18deg)}70%{transform:rotateX(8deg)}100%{transform:none}}
-.quote{flex:none;max-width:300px;margin:10px auto 0;font:700 12.5px/1.45 var(--type);color:#f3ead6;text-align:center;text-wrap:balance;opacity:.92}
+.quote{flex:none;max-width:100%;margin:20px auto 4px;font:700 clamp(9px,2.65vw,10.5px)/1.55 var(--type);white-space:nowrap;color:#f3ead6;text-align:center;text-wrap:balance;opacity:.92}
 #stripScr #tip3{font-size:8.5px;letter-spacing:.14em;margin-top:8px}
 .pens{position:absolute;inset:0;pointer-events:none;z-index:2}
 .pens i{position:absolute;width:clamp(12px,16%,20px);aspect-ratio:1;border-radius:50%;background:#f3ead6;color:#111;display:grid;place-items:center;opacity:.42;animation:penin .6s ease-out both}
@@ -258,7 +258,7 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
     </div>
   </div>
   </div>
-  <p class="quote after">Because someday, the photographs we take today will become the echoes of our yesterdays_</p>
+  <p class="quote after">Because someday, the photographs we take today<br>will become the echoes of our yesterdays_</p>
   <div class="row after">
     <button class="sb main" id="saveBtn" type="button">Save strip</button>
     <button class="sb" id="againBtn" type="button">New strip</button>
@@ -283,7 +283,7 @@ body::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap,0px));rig
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.22';
+const VERSION='3.23';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
