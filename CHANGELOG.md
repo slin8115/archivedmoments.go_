@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.33 — 27 Nov 2026
+- Print counter on the booth: a little mechanical counter (PRINTS 0012) in the bottom-left of the cream panel, ticking up each time a strip prints
+- Each strip is numbered: "No. 0012" printed under the last photo on the right, opposite "the echoes of my yesterdays_" (on saves and 4×6 prints too)
+- Counts are kept on each phone (no account or server)
+
 ## v3.32 — 27 Nov 2026
 - Fix: the camera window no longer changes size when the camera turns on; it's sized from the space available and always fills its metal frame
 - Instructions line and photo counter share one fixed height, so switching between them doesn't resize the camera window
