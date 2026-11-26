@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.1 — 26 Nov 2026
+- Real flash: the screen lights up white just before each camera shot, so faces are lit in dim rooms
+- Auto-brighten: every photo is balanced before the vintage effect, so dark shots come out clear
+- Brighter black-and-white preview in the camera window
+
 ## v2.0 — 26 Nov 2026
 - Redesign: the screen is the inside of a photobooth (flash bar, camera window, frame lights, curtain edges)
 - Two buttons only: Take photo (3-2-1 countdown with beeps) and Upload photo
