@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.6 — 26 Nov 2026
+- Home-screen name is now am.go_ (the app heading still says archivedmoments.go_)
+
 ## v1.5 — 26 Nov 2026
 - Updates show up straight away: the app always checks GitHub for the newest copy instead of using one saved for up to 10 minutes
 - Checks for updates each time you come back to the app, and reloads itself once when a new version arrives
