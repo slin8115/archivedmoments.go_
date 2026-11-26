@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.3 — 26 Nov 2026
+- Add photos one at a time: each pick goes into the next empty square instead of replacing the strip
+- Button shows progress (e.g. Add next photo, 2 of 4); once full it starts a new strip
+- Picking several at once still works
+
 ## v1.2 — 26 Nov 2026
 - Tapping any square now lets you pick several photos at once; they fill from that square onwards
 - One photo picked on a square still replaces just that square

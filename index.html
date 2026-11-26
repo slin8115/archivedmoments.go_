@@ -100,7 +100,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
         <label class="btn ghost"><span id="multiLbl">Choose 4 photos from your library</span>
           <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos from your library">
         </label>
-        <p class="hint">Tick all your photos in the picker, then tap Add. They go into the strip in the order you ticked them and replace what's there. You can also tap any square and pick several: they fill from that square onwards.</p>
+        <p class="hint">Add them one at a time or several at once. Each new photo goes into the next empty square. Tap a square to swap just that photo.</p>
       </div>
 
       <div class="sec"><h2>Frames</h2><div class="chips" id="count"></div></div>
@@ -134,7 +134,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.2';
+const VERSION='1.3';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -178,25 +178,31 @@ $('shots').addEventListener('change',async e=>{
   const use=files.slice(0,S.n-start);
   const imgs=await Promise.all(use.map(f=>load(f).catch(()=>null)));
   imgs.forEach((im,k)=>{if(im)S.imgs[start+k]=im;});
-  renderShots();draw();
+  renderShots();multiLbl();draw();
   msg.textContent=files.length>use.length?`Used the first ${use.length} of the ${files.length} photos you picked.`:'';
 });
-$('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();draw();});
+$('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();multiLbl();draw();});
 $('multi').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';
   if(!files.length)return;
-  const use=files.slice(0,S.n);
+  // fill the empty squares first; if the strip is already full, start a fresh strip
+  let free=[];for(let i=0;i<S.n;i++)if(!S.imgs[i])free.push(i);
+  if(!free.length){S.imgs=[null,null,null,null];free=[...Array(S.n).keys()];}
+  const use=files.slice(0,free.length);
   const imgs=await Promise.all(use.map(f=>load(f).catch(()=>null)));
-  S.imgs=[null,null,null,null];
-  imgs.filter(Boolean).forEach((im,i)=>S.imgs[i]=im);
-  renderShots();draw();
-  if(files.length>S.n)msg.textContent=`Used the first ${S.n} of the ${files.length} photos you picked.`;
-  else if(files.length<S.n)msg.textContent=`Added ${files.length}. Tap an empty square to add the rest.`;
-  else msg.textContent='';
+  imgs.forEach((im,k)=>{if(im)S.imgs[free[k]]=im;});
+  renderShots();multiLbl();draw();
+  const left=S.imgs.slice(0,S.n).filter(x=>!x).length;
+  msg.textContent=files.length>use.length?`Used the first ${use.length} of the ${files.length} photos you picked.`
+    :left?`${left} more to go. Tap the button again to add the next one.`:'';
 });
-const multiLbl=()=>{$('multiLbl').textContent=`Choose ${S.n} photos from your library`;};
+const multiLbl=()=>{
+  const have=S.imgs.slice(0,S.n).filter(Boolean).length;
+  $('multiLbl').textContent=have===0?`Add photos from your library (0 of ${S.n})`
+    :have<S.n?`Add next photo (${have} of ${S.n})`:`Start a new strip from your library`;
+};
 $('date').addEventListener('change',e=>{S.date=e.target.checked;savePrefs();draw(true);});
-$('reset').addEventListener('click',()=>{S.imgs=[null,null,null,null];msg.textContent='';renderShots();draw();});
+$('reset').addEventListener('click',()=>{S.imgs=[null,null,null,null];msg.textContent='';renderShots();multiLbl();draw();});
 
 /* ---------- drawing ---------- */
 const LOGO=new Image();LOGO.src='logo.png';
@@ -341,7 +347,7 @@ async function run(){
     dots(i+1);await sleep(700);
   }
   shots.forEach((im,i)=>S.imgs[i]=im);
-  closeCam();renderShots();draw();
+  closeCam();renderShots();multiLbl();draw();
   msg.textContent='Looking good. Tap Save strip to keep it.';
 }
 $('startBtn').addEventListener('click',openCam);
