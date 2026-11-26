@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.3 — 26 Nov 2026
+- More realistic, less illustrated booth: real material textures (wood grain, aged cream paint, worn matte-black metal, velvet curtain folds) generated as small images
+- Phillips-head screws on every metal frame, overhead light falling on the cream panel, deeper shadows and edges
+- Illuminated sign looks like a lit lightbox with an aged face; buttons sit in dark metal bezels
+- Output slot and outside wood use the same textures
+
 ## v3.2 — 26 Nov 2026
 - Instructions panel like the booth's printed one: 4 numbered steps with little line drawings (Sit at eye level, Tap Start, Pose 4 times 5 sec each, Collect your strip)
 - Shown while the booth is idle; switches to the pose counter with thumbnails as soon as a session starts
