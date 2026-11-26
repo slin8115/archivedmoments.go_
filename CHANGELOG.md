@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.15 — 26 Nov 2026
+- Strip screen: added the line "Because someday, the photographs we take today will become the echoes of our yesterdays_" above Save strip, in the typewriter face
+- "Tap a photo to adjust it" moved into the small note at the bottom with the 4×6 print tip (for now)
+
 ## v3.14 — 26 Nov 2026
 - Instructions panel is now one line (option B): EYE LEVEL → TAP → POSE 4X → COLLECT; it still switches to the 4-photo counter during a session
 
