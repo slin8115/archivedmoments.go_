@@ -79,10 +79,9 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 .steps.printing i.on{animation:blink 1s steps(2) infinite}
 .steps.printing i:nth-child(2){animation-delay:.25s}.steps.printing i:nth-child(3){animation-delay:.5s}.steps.printing i:nth-child(4){animation-delay:.75s}
 @keyframes blink{50%{box-shadow:inset 0 0 0 3px var(--green);opacity:.75}}
-.steps.howto{width:100%}
-.steps.howto i{height:auto;justify-content:flex-start;padding:5px 3px 6px;cursor:default}
-.steps.howto svg{width:38px;height:clamp(20px,3.6dvh,30px);margin:2px 0 3px;color:var(--ink)}
-.steps.howto small{font:400 8px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-align:center}
+.steps.howto{display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(92%,330px);padding:11px 12px;
+  font:400 clamp(8px,2.4vw,9.5px)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.steps.howto i{height:auto;border:0;padding:0;background:none;display:inline;font-style:normal;color:var(--muted);letter-spacing:0;cursor:default}
 .tip{min-height:1.5em;margin:6px 0 0;flex:none;font:400 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center}
 
 /* control buttons */
@@ -256,7 +255,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.13';
+const VERSION='3.14';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -332,18 +331,11 @@ async function flash(){
 }
 
 /* ---------- frame lights ---------- */
-// little line drawings for the how-to panel (same style as the booth's printed instructions)
-const HOWTO=[
-  ['Sit at eye level',`<rect x="4" y="5" width="11" height="10"/><path d="M15 10h7" stroke-dasharray="2 2"/><circle cx="26" cy="10" r="3.5"/><path d="M26 14v11h8v9M20 28h12M26 28v8M21 36h10"/>`],
-  ['Tap the button',`<rect x="12" y="20" width="24" height="12" rx="3"/><path d="M24 2v12M20 10l4 4 4-4"/><path d="M18 26h12"/>`],
-  ['Pose 4 times, 3 sec each',`<rect x="10" y="13" width="28" height="19" rx="2"/><circle cx="24" cy="22.5" r="5"/><path d="M24 2v6M11 5l4 5M37 5l-4 5"/>`],
-  ['Collect your strip',`<rect x="9" y="3" width="30" height="6" rx="1"/><rect x="18" y="9" width="12" height="27"/><path d="M18 18h12M18 27h12M41 22v12M38 31l3 3 3-3"/>`],
-];
 function renderLights(){
   const nx=nextFree(),empty=S.imgs.every(x=>!x),L=$('lights');
   if(empty&&!busy){
     L.classList.add('howto');
-    L.innerHTML=HOWTO.map(([t,svg],i)=>`<i><b>${i+1}</b><svg viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg><small>${t}</small></i>`).join('');
+    L.innerHTML=['Eye level','Tap','Pose 4x','Collect'].map(t=>`<span>${t}</span>`).join('<i aria-hidden="true">→</i>');
   }else{
     L.classList.remove('howto');
     L.innerHTML=S.imgs.map((im,i)=>

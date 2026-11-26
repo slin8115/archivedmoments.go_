@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.14 — 26 Nov 2026
+- Instructions panel is now one line (option B): EYE LEVEL → TAP → POSE 4X → COLLECT; it still switches to the 4-photo counter during a session
+
 ## v3.13 — 26 Nov 2026
 - Curtain is now forest green velvet (around brand heritage green) instead of red
 
