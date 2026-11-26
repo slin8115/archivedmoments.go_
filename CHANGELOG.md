@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.13 — 26 Nov 2026
+- Curtain is now forest green velvet (around brand heritage green) instead of red
+
 ## v3.12 — 26 Nov 2026
 - While the strip is printing, the photo borders in the counter blink in forest green (brand heritage green #18352F) instead of red
 
