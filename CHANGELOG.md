@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.7 — 26 Nov 2026
+- 4 portrait poses per strip again (Pose, Smile, Laugh, Anything), each 9:10
+- Slim classic strip: 1.33 × 6 in (800 × 3600 px at 600 dpi) with a thin, even 30px (~1.3mm) border on left, right and top, 24px gaps
+- Save 4×6 print now puts 3 strips side by side with 2 dotted cut lines (no waste)
+- Footer ♠ am.go_ resized for the slimmer strip
+
 ## v2.6 — 26 Nov 2026
 - 3 portrait photos per strip (each a little taller than wide, 9:10) instead of 4 landscape ones, like classic booth strips
 - Still exactly 2×6 and 2 strips per 4×6 print with the dotted cut line

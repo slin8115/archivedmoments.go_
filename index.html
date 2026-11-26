@@ -58,7 +58,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 #cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(30vw,150px)/1 Anton,Oswald,Impact,sans-serif;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7);pointer-events:none}
 
 /* instruction panel = frame counter */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(84%,330px);margin-top:16px;border:1.5px solid #2b2622;border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(84%,330px);margin-top:16px;border:1.5px solid #2b2622;border-radius:2px}
 .steps i{position:relative;font-style:normal;aspect-ratio:9/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border-right:1.5px solid #2b2622;background:center/cover no-repeat;cursor:pointer;color:var(--ink)}
 .steps i:last-child{border-right:0}
@@ -147,7 +147,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
       </div></div>
     </div>
     <div class="steps" id="lights" aria-label="Frames"></div>
-    <p class="tip" id="tip">3 poses make a strip.</p>
+    <p class="tip" id="tip">4 poses make a strip.</p>
     <div class="btns">
       <button class="bb take" id="takeBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
@@ -171,9 +171,9 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
   <div class="row after">
     <button class="bb up" id="againBtn" type="button">New strip</button>
     <button class="bb take" id="saveBtn" type="button">Save strip</button>
-    <button class="bb print" id="printBtn" type="button">Save 4×6 print (2 strips)</button>
+    <button class="bb print" id="printBtn" type="button">Save 4×6 print (3 strips)</button>
   </div>
-  <p class="tip after" id="tip3">Print at 4×6, then cut down the middle for two 2×6 strips.</p>
+  <p class="tip after" id="tip3">Print at 4×6, then cut on the 2 dotted lines for three strips.</p>
   <p class="ver" id="ver2"></p>
 </section>
 
@@ -192,10 +192,10 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='2.6';
+const VERSION='2.7';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
-const N=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Anything'];
+const N=4,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
 const $=id=>document.getElementById(id);
 const S={imgs:Array(N).fill(null)};
 const tip=$('tip'),out=$('out');
@@ -273,7 +273,7 @@ function renderLights(){
   $('lights').innerHTML=S.imgs.map((im,i)=>
     `<i class="${im?'on':''}${i===nx?' next':''}" data-i="${i}" style="${im?`background-image:url(${thumb(im)})`:''}" role="button" aria-label="Pose ${i+1}${im?', tap to adjust':''}"><b>${i+1}</b><small>${POSES[i]}</small></i>`).join('');
   const left=S.imgs.filter(x=>!x).length;
-  if(!busy)tip.textContent=left===N?'3 poses make a strip.':left?`${left} to go.`:'Developing…';
+  if(!busy)tip.textContent=left===N?'4 poses make a strip.':left?`${left} to go.`:'Developing…';
 }
 $('lights').addEventListener('click',e=>{const i=e.target.closest('i');if(i&&S.imgs[+i.dataset.i])openEd(+i.dataset.i);});
 
@@ -406,7 +406,7 @@ function vintage(ctx,x,y,w,h){
 const cv=document.createElement('canvas'),K=1.6;let LAY=null,ready=false;
 async function draw(){
   if(!ready){try{await LOGO.decode();}catch(e){}try{await document.fonts.load('40px "Special Elite"');}catch(e){}ready=true;}
-  const W=1200,pad=120,gap=50,fw=W-pad*2,fh=1066,foot=182,H=pad+N*fh+(N-1)*gap+foot; // 1200 x 3600 = 2x6 in
+  const W=800,pad=30,gap=24,fw=W-pad*2,fh=822,foot=210,H=pad+N*fh+(N-1)*gap+foot; // 800 x 3600 = 1.33x6 in, 3 per 4x6
   LAY={W,H,pad,gap,fw,fh};
   cv.width=Math.round(W*K);cv.height=Math.round(H*K);
   const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);c.imageSmoothingQuality='high';
@@ -421,11 +421,11 @@ async function draw(){
     vintage(c,Math.round(x*K),Math.round(y*K),Math.round(fw*K),Math.round(fh*K));
   }
   // minimal footer: spade + am.go_ together in the bottom-right corner
-  c.font='44px "Special Elite","Courier New",monospace';c.textAlign='right';c.textBaseline='middle';
+  c.font='38px "Special Elite","Courier New",monospace';c.textAlign='right';c.textBaseline='middle';
   const midY=H-foot/2+10,tw=c.measureText('am.go_').width;
   c.fillStyle=FG;c.fillText('am.go_',W-pad,midY);
   if(LOGO.naturalWidth){
-    const lh=52,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;
+    const lh=44,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;
     c.drawImage(whiteLogo(),W-pad-tw-16-lw,midY-lh/2-2,lw,lh);
   }
   out.src=cv.toDataURL('image/jpeg',.9);
@@ -472,16 +472,18 @@ $('saveBtn').addEventListener('click',()=>{
   const b=$('saveBtn');b.disabled=true;b.textContent='Preparing…';
   cv.toBlob(blob=>share(blob,`am.go_${day()}.jpg`,b,'Save strip'),'image/jpeg',.95);
 });
-// 4x6 print: two 2x6 strips side by side at 600 dpi (2400 x 3600 px), with cut marks down the middle
+// 4x6 print: three slim 1.33x6 strips side by side at 600 dpi (2400 x 3600 px), dotted cut lines between them
 $('printBtn').addEventListener('click',()=>{
   const b=$('printBtn');b.disabled=true;b.textContent='Preparing…';
   const P=document.createElement('canvas');P.width=2400;P.height=3600;const x=P.getContext('2d');x.imageSmoothingQuality='high';
-  x.drawImage(cv,0,0,1200,3600);x.drawImage(cv,1200,0,1200,3600);
-  // cut guide: dotted line exactly on the centre, solid ticks at the top and bottom edges.
-  // Each strip keeps the same 70px (~0.12 in) black border on its left, right and top.
-  x.strokeStyle='#7a7a7a';x.lineWidth=3;x.setLineDash([18,16]);x.beginPath();x.moveTo(1200,70);x.lineTo(1200,3530);x.stroke();
-  x.setLineDash([]);x.lineWidth=4;x.beginPath();x.moveTo(1200,0);x.lineTo(1200,60);x.moveTo(1200,3540);x.lineTo(1200,3600);x.stroke();
-  P.toBlob(blob=>share(blob,`am.go_4x6_${day()}.jpg`,b,'Save 4×6 print (2 strips)'),'image/jpeg',.95);
+  for(let k=0;k<3;k++)x.drawImage(cv,k*800,0,800,3600);
+  // each strip keeps the same 30px (~1.3mm) border on left, right and top; cut exactly on the lines
+  x.strokeStyle='#7a7a7a';
+  for(const cx of [800,1600]){
+    x.lineWidth=3;x.setLineDash([18,16]);x.beginPath();x.moveTo(cx,40);x.lineTo(cx,3560);x.stroke();
+    x.setLineDash([]);x.lineWidth=4;x.beginPath();x.moveTo(cx,0);x.lineTo(cx,30);x.moveTo(cx,3570);x.lineTo(cx,3600);x.stroke();
+  }
+  P.toBlob(blob=>share(blob,`am.go_4x6_${day()}.jpg`,b,'Save 4×6 print (3 strips)'),'image/jpeg',.95);
 });
 
 /* ---------- start ---------- */
