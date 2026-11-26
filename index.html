@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>archivedmoments.go_</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="archivedmoments.go_">
+<meta name="theme-color" content="#b3122e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Special+Elite&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3122e;--ink:#fff;--panel:#fff;--txt:#1a1214;--muted:#6e5a5e;--line:#ead9dc;--acc:#ffd23f}
+@media(prefers-color-scheme:dark){:root{--red:#7d0c20;--panel:#1d1517;--txt:#f3e9ea;--muted:#b9a6aa;--line:#3a2a2e}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--red);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;
+ background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 14px,rgba(255,255,255,.05) 14px 30px,rgba(0,0,0,.12) 30px 44px);
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.band{padding:22px max(5vw,16px) 40px;max-width:1100px;margin:0 auto}
+h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 6px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.sub{margin:0 0 20px;opacity:.9}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
+.booth{order:2;display:flex;flex-direction:column;align-items:center}
+.slot{width:min(100%,300px);height:22px;background:#161214;border-radius:6px;box-shadow:inset 0 4px 6px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.15)}
+#out{width:min(78%,240px);margin-top:-10px;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.4);transform-origin:top;background:#fff}
+.drop{animation:drop .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{transform:translateY(-40px) scaleY(.6);opacity:.4}}
+.msg{margin:10px 0 0;font-size:14px;text-align:center;min-height:1.5em}
+.panel{order:1;background:var(--panel);color:var(--txt);border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.panel h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.sec+.sec{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot{position:relative;aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden;font-size:13px;color:var(--muted);background-size:cover;background-position:center}
+.shot.has{border-style:solid;border-color:transparent}
+.shot input{position:absolute;inset:0;opacity:0;font-size:16px}
+.shot .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font:700 15px/1 Manrope;z-index:2}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;margin-top:12px;border-radius:14px;border:0;background:var(--red);color:#fff;font:800 17px Manrope;overflow:hidden;cursor:pointer}
+.btn.big{background:#161214;font-size:19px;min-height:60px;margin-top:0}
+.btn.white{background:#fff;color:#b3122e;max-width:300px;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);font-weight:600}
+.btn input{position:absolute;inset:0;opacity:0;font-size:16px}
+.btn:disabled{opacity:.6}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--txt);font:600 15px Manrope;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--txt);color:var(--panel);border-color:var(--txt)}
+.sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.row{display:flex;align-items:center;gap:10px;font-size:15px}
+.row input{width:22px;height:22px;accent-color:#b3122e}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.booth{order:1}.panel{order:2}}
+
+/* camera booth */
+#cam{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center}
+#cam.on{display:flex}
+.vf{position:relative;width:100%;max-width:640px;aspect-ratio:4/3;overflow:hidden;background:#111}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:400 min(40vw,200px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .35s}
+#flash.go{opacity:1;transition:none}
+.camtop{color:#fff;font:600 16px Manrope;margin:0 0 14px;text-align:center}
+.dots{display:flex;gap:10px;margin-top:16px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.dots i.done{background:#fff}
+.camctl{display:flex;gap:12px;margin-top:22px;width:min(92%,420px)}
+.camctl .btn{margin:0}
+#camErr{color:#fff;max-width:32ch;text-align:center;padding:0 20px}
+
+.ver{margin:28px 0 0;text-align:center;font:13px "Special Elite","Courier New",monospace;opacity:.75}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}#flash{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>archivedmoments.go_</h1>
+  <p class="sub">Strike a pose. Four shots, three seconds each.</p>
+  <div class="wrap">
+    <div class="booth">
+      <div class="slot" aria-hidden="true"></div>
+      <img id="out" alt="Your photobooth strip">
+      <button class="btn white" id="saveBtn" type="button">Save strip</button>
+      <p class="msg" id="msg"></p>
+    </div>
+
+    <div class="panel">
+      <div class="sec">
+        <button class="btn big" id="startBtn" type="button">Start the booth</button>
+        <p class="hint">Uses your front camera with a 3-2-1 countdown before each shot.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Your shots</h2>
+        <div class="shots" id="shots"></div>
+        <label class="btn ghost">Choose photos instead
+          <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos">
+        </label>
+        <p class="hint">Tap a square to retake just that one from your library or camera.</p>
+      </div>
+
+      <div class="sec"><h2>Frames</h2><div class="chips" id="count"></div></div>
+      <div class="sec"><h2>Look</h2><div class="chips" id="filters"></div></div>
+      <div class="sec"><h2>Strip colour</h2><div class="chips" id="colours"></div></div>
+      <div class="sec">
+        <h2>Footer</h2>
+        <label class="row"><input type="checkbox" id="date" checked> Add today's date</label>
+        <button class="btn ghost" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+  <p class="ver" id="ver"></p>
+</div>
+
+<div id="cam" role="dialog" aria-label="Photo booth camera">
+  <p class="camtop" id="camTop">Get ready…</p>
+  <div class="vf">
+    <video id="video" playsinline muted autoplay></video>
+    <div id="count"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <p id="camErr" hidden></p>
+  <div class="camctl">
+    <button class="btn ghost" id="camCancel" type="button" style="color:#fff;border-color:#555">Cancel</button>
+    <button class="btn" id="camGo" type="button">Go</button>
+  </div>
+</div>
+<div id="flash"></div>
+
+<script>
+{
+/* ===== Change this every time you update the app ===== */
+const VERSION='1.0';
+const UPDATED='26 Nov 2026';
+/* ====================================================== */
+const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
+const COLOURS={white:['#ffffff','#1a1214'],black:['#141414','#f5f5f5'],pink:['#f7c6d0','#5a1426'],red:['#b3122e','#ffffff'],cream:['#f3ecdc','#2b241c'],blue:['#a9c7e8','#13304f']};
+const FILTERS={vintage:'Vintage B&W',vcolour:'Vintage colour',colour:'Colour',bw:'Black & white',sepia:'Sepia',warm:'Warm'};
+const $=id=>document.getElementById(id);
+const out=$('out'),msg=$('msg');
+
+// remember last choices on this phone
+try{const p=JSON.parse(localStorage.getItem('am_prefs')||'{}');for(const k of ['n','filter','colour','date'])if(k in p)S[k]=p[k];}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem('am_prefs',JSON.stringify({n:S.n,filter:S.filter,colour:S.colour,date:S.date}));}catch(e){}};
+$('date').checked=S.date;
+
+function chips(el,opts,key,label){
+  el.innerHTML=Object.entries(opts).map(([k,v])=>
+    `<button type="button" class="chip" data-k="${k}" aria-pressed="${S[key]==k}">${label?label(k,v):v}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+    S[key]=key=='n'?+b.dataset.k:b.dataset.k;savePrefs();
+    el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    if(key=='n')renderShots();draw();};
+}
+chips($('count'),{3:'3 photos',4:'4 photos'},'n');
+chips($('filters'),FILTERS,'filter');
+chips($('colours'),Object.fromEntries(Object.keys(COLOURS).map(k=>[k,k[0].toUpperCase()+k.slice(1)])),'colour',
+  (k,v)=>`<span class="sw" style="background:${COLOURS[k][0]}"></span>${v}`);
+
+function renderShots(){
+  const g=$('shots');g.className='shots'+(S.n==3?' n3':'');
+  g.innerHTML=Array.from({length:S.n},(_,i)=>{
+    const im=S.imgs[i];
+    return `<div class="shot${im?' has':''}" style="${im?`background-image:url(${im.src})`:''}">
+      ${im?'':i+1}
+      <input type="file" accept="image/*" data-i="${i}" aria-label="Photo ${i+1}">
+      ${im?`<button class="x" type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button>`:''}
+    </div>`}).join('');
+}
+const load=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=typeof src=='string'?src:URL.createObjectURL(src);});
+$('shots').addEventListener('change',async e=>{const i=+e.target.dataset.i,f=e.target.files[0];if(!f)return;S.imgs[i]=await load(f);renderShots();draw();});
+$('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();draw();});
+$('multi').addEventListener('change',async e=>{
+  for(const f of e.target.files){const i=S.imgs.slice(0,S.n).findIndex(x=>!x);if(i<0)break;S.imgs[i]=await load(f);}
+  e.target.value='';renderShots();draw();
+});
+$('date').addEventListener('change',e=>{S.date=e.target.checked;savePrefs();draw(true);});
+$('reset').addEventListener('click',()=>{S.imgs=[null,null,null,null];msg.textContent='';renderShots();draw();});
+
+/* ---------- drawing ---------- */
+const LOGO=new Image();LOGO.src='logo.png';
+const tintCache={};
+function tinted(col){
+  if(tintCache[col])return tintCache[col];
+  const t=document.createElement('canvas');t.width=LOGO.naturalWidth;t.height=LOGO.naturalHeight;
+  const x=t.getContext('2d');x.drawImage(LOGO,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,t.width,t.height);
+  return tintCache[col]=t;
+}
+const cv=document.createElement('canvas');const K=1.6;
+function tone(ctx,x,y,w,h){
+  if(S.filter=='colour')return;
+  x=Math.round(x*K);y=Math.round(y*K);w=Math.round(w*K);h=Math.round(h*K);
+  const d=ctx.getImageData(x,y,w,h),p=d.data;
+  if(S.filter=='vintage'||S.filter=='vcolour'){
+    const cx=w/2,cy=h/2,md=Math.hypot(cx,cy),bw=S.filter=='vintage';
+    for(let i=0,px=0;i<p.length;i+=4,px++){
+      const xx=px%w,yy=(px/w)|0;
+      let r=p[i],g=p[i+1],b=p[i+2];
+      if(bw){
+        let v=.3*r+.59*g+.11*b;
+        v=(v-128)*1.3+128;                 // punchy booth contrast
+        v=22+Math.max(0,Math.min(255,v))*.84; // faded blacks, soft whites
+        r=v*1.03+3;g=v*1.0;b=v*.92;        // warm silver-print tone
+      }else{
+        const l=.3*r+.59*g+.11*b;
+        r=l+(r-l)*.62;g=l+(g-l)*.62;b=l+(b-l)*.62; // faded colour
+        r=r*.86+30;g=g*.84+22;b=b*.74+24;            // warm, lifted, slightly magenta
+      }
+      const dd=Math.hypot(xx-cx,yy-cy)/md,vig=1-.5*dd*dd*dd;   // darker edges
+      const n=(Math.random()-.5)*34;                         // film grain
+      p[i]=Math.max(0,Math.min(255,r*vig+n));
+      p[i+1]=Math.max(0,Math.min(255,g*vig+n));
+      p[i+2]=Math.max(0,Math.min(255,b*vig+n));
+    }
+    ctx.putImageData(d,x,y);return;
+  }
+  for(let i=0;i<p.length;i+=4){
+    const r=p[i],g=p[i+1],b=p[i+2];
+    if(S.filter=='bw'){let v=.3*r+.59*g+.11*b;v=Math.min(255,Math.max(0,(v-128)*1.15+128));p[i]=p[i+1]=p[i+2]=v;}
+    else if(S.filter=='sepia'){p[i]=Math.min(255,.393*r+.769*g+.189*b);p[i+1]=Math.min(255,.349*r+.686*g+.168*b);p[i+2]=Math.min(255,.272*r+.534*g+.131*b);}
+    else{p[i]=Math.min(255,r*1.08+10);p[i+1]=Math.min(255,g*1.02+4);p[i+2]=b*.88;}
+  }
+  ctx.putImageData(d,x,y);
+}
+let ready=false;
+async function draw(quiet){
+  if(!ready){try{await LOGO.decode();}catch(e){}try{await document.fonts.load('34px "Special Elite"');}catch(e){}ready=true;}
+  const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=430;
+  const H=pad+S.n*fh+(S.n-1)*gap+foot;
+  cv.width=Math.round(W*K);cv.height=Math.round(H*K);
+  const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);c.imageSmoothingQuality='high';
+  const [bg,fg]=COLOURS[S.colour];
+  c.fillStyle=bg;c.fillRect(0,0,W,H);
+  for(let i=0;i<S.n;i++){
+    const x=pad,y=pad+i*(fh+gap),im=S.imgs[i];
+    if(im){
+      const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+      const s=Math.max(fw/iw,fh/ih),sw=fw/s,sh=fh/s;
+      if(S.filter=='vintage'||S.filter=='vcolour'){
+        // soften like an old booth lens: shrink then scale back up
+        const t=document.createElement('canvas');t.width=Math.round(fw*K*.5);t.height=Math.round(fh*K*.5);
+        t.getContext('2d').drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,t.width,t.height);
+        c.drawImage(t,x,y,fw,fh);
+      }else c.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,fw,fh);
+      tone(c,x,y,fw,fh);
+    }else{
+      c.fillStyle=S.colour=='black'?'#2a2a2a':'rgba(0,0,0,.08)';c.fillRect(x,y,fw,fh);
+      c.fillStyle=S.colour=='black'?'#666':'rgba(0,0,0,.25)';
+      c.font='800 120px Manrope,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,x+fw/2,y+fh/2);
+    }
+  }
+  c.fillStyle=fg;c.textBaseline='middle';
+  const dt=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  if(LOGO.naturalWidth){
+    const lw=Math.min(fw*.62,560),lh=lw*LOGO.naturalHeight/LOGO.naturalWidth;
+    let y=H-foot+(S.date?55:(foot-lh)/2);
+    c.drawImage(tinted(fg),(W-lw)/2,y,lw,lh);y+=lh+56;
+    if(S.date){c.textAlign='center';c.font='34px "Special Elite","Courier New",monospace';c.globalAlpha=.65;c.fillText(dt,W/2,y);c.globalAlpha=1;}
+  }
+  out.src=cv.toDataURL('image/jpeg',.9);
+  if(!quiet){out.classList.remove('drop');void out.offsetWidth;out.classList.add('drop');}
+}
+
+/* ---------- saving ---------- */
+$('saveBtn').addEventListener('click',()=>{
+  const b=$('saveBtn');b.disabled=true;b.textContent='Preparing…';
+  cv.toBlob(async blob=>{
+    const name='archivedmoments-'+new Date().toISOString().slice(0,10)+'.jpg';
+    const file=new File([blob],name,{type:'image/jpeg'});
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file]});msg.textContent='';
+      }else{
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+        msg.textContent='Downloaded.';
+      }
+    }catch(e){if(e&&e.name!=='AbortError')msg.textContent='Could not open the share sheet. Press and hold the strip to save it instead.';}
+    b.disabled=false;b.textContent='Save strip';
+  },'image/jpeg',.95);
+});
+
+/* ---------- live booth ---------- */
+const cam=$('cam'),video=$('video'),count=$('count'),flash=$('flash');
+let stream=null,running=false,cancelled=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function dots(done){$('dots').innerHTML=Array.from({length:S.n},(_,i)=>`<i class="${i<done?'done':''}"></i>`).join('');}
+async function openCam(){
+  cam.classList.add('on');$('camErr').hidden=true;$('camGo').hidden=false;$('camGo').disabled=false;
+  $('camTop').textContent=`${S.n} shots coming up. Tap Go when you're ready.`;dots(0);count.textContent='';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1440}},audio:false});
+    video.srcObject=stream;await video.play();
+  }catch(e){
+    $('camErr').hidden=false;$('camGo').hidden=true;
+    $('camErr').textContent='Camera unavailable. Allow camera access for this site in Settings, or use "Choose photos instead".';
+  }
+}
+function closeCam(){
+  cancelled=true;running=false;cam.classList.remove('on');
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+}
+function grab(){
+  const vw=video.videoWidth,vh=video.videoHeight;
+  const tw=Math.min(vw,vh*4/3),th=tw*3/4;
+  const c=document.createElement('canvas');c.width=Math.round(tw);c.height=Math.round(th);
+  const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);// keep the mirrored look you saw
+  x.drawImage(video,(vw-tw)/2,(vh-th)/2,tw,th,0,0,c.width,c.height);
+  return load(c.toDataURL('image/jpeg',.95));
+}
+async function run(){
+  if(running)return;running=true;cancelled=false;$('camGo').disabled=true;
+  const shots=[];
+  for(let i=0;i<S.n;i++){
+    $('camTop').textContent=`Shot ${i+1} of ${S.n}`;
+    for(const n of [3,2,1]){if(cancelled)return;count.textContent=n;await sleep(900);}
+    if(cancelled)return;
+    count.textContent='';
+    flash.classList.add('go');shots.push(await grab());
+    requestAnimationFrame(()=>flash.classList.remove('go'));
+    dots(i+1);await sleep(700);
+  }
+  shots.forEach((im,i)=>S.imgs[i]=im);
+  closeCam();renderShots();draw();
+  msg.textContent='Looking good. Tap Save strip to keep it.';
+}
+$('startBtn').addEventListener('click',openCam);
+$('camGo').addEventListener('click',run);
+$('camCancel').addEventListener('click',closeCam);
+
+renderShots();draw();
+
+$('ver').textContent=`v${VERSION} · updated ${UPDATED}`;
+try{const last=localStorage.getItem('am_ver');if(last&&last!==VERSION)msg.textContent=`Updated to v${VERSION}.`;localStorage.setItem('am_ver',VERSION);}catch(e){}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v='+VERSION).catch(()=>{}));}
+}
+</script>
+</body>
+</html>
