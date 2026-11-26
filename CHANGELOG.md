@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.0 — 26 Nov 2026
+- New print look matching the classic booth reference: neutral black & white (no warm/sepia tint), bright flash whites, deep inky blacks, stronger S-curve contrast
+- Lighter vignette and finer grain; slightly crisper photos
+
 ## v2.9 — 26 Nov 2026
 - New PHOTOS HERE output slot based on your reference: riveted dark metal frame, painted plate, dark opening with rubber flaps
 - The strip feeds down slowly inside the slot while printing, then drops the last bit, swinging the flaps, and lands with a small bounce
