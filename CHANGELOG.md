@@ -5,6 +5,15 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.0 — 26 Nov 2026
+- Redesign: the screen is the inside of a photobooth (flash bar, camera window, frame lights, curtain edges)
+- Two buttons only: Take photo (3-2-1 countdown with beeps) and Upload photo
+- Every photo taken or uploaded gets a full-screen flash and a camera sound (flash pop, shutter click, film advance)
+- Live camera shows in black and white in the booth window
+- Fixed design for everyone: black strip, vintage black and white, 4 frames, spade logo (style options removed)
+- After the 4th photo the strip develops and drops out; tap a photo on it to move or zoom, then Save strip or New strip
+- Frame lights show thumbnails; tap one to adjust that photo
+
 ## v1.7 — 26 Nov 2026
 - Tap any photo on the big strip to open the adjust screen (move and zoom); tap an empty frame to add a photo
 
