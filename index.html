@@ -189,7 +189,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:18px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='2.3';
+const VERSION='2.4';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -403,7 +403,7 @@ function vintage(ctx,x,y,w,h){
 const cv=document.createElement('canvas'),K=1.6;let LAY=null,ready=false;
 async function draw(){
   if(!ready){try{await LOGO.decode();}catch(e){}try{await document.fonts.load('40px "Special Elite"');}catch(e){}ready=true;}
-  const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=330,H=pad+N*fh+(N-1)*gap+foot;
+  const W=1200,pad=70,gap=36,fw=W-pad*2,fh=Math.round(fw*.75),foot=190,H=pad+N*fh+(N-1)*gap+foot;
   LAY={W,H,pad,gap,fw,fh};
   cv.width=Math.round(W*K);cv.height=Math.round(H*K);
   const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);c.imageSmoothingQuality='high';
@@ -417,13 +417,14 @@ async function draw(){
     c.drawImage(t,x,y,fw,fh);
     vintage(c,Math.round(x*K),Math.round(y*K),Math.round(fw*K),Math.round(fh*K));
   }
-  // minimal footer: the spade, centred, and am.go_ in the bottom-right corner
+  // minimal footer: spade + am.go_ together in the bottom-right corner
+  c.font='44px "Special Elite","Courier New",monospace';c.textAlign='right';c.textBaseline='middle';
+  const midY=H-foot/2+10,tw=c.measureText('am.go_').width;
+  c.fillStyle=FG;c.fillText('am.go_',W-pad,midY);
   if(LOGO.naturalWidth){
-    const lh=150,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;
-    c.drawImage(whiteLogo(),(W-lw)/2,H-foot+(foot-lh)/2-10,lw,lh);
+    const lh=52,lw=lh*LOGO.naturalWidth/LOGO.naturalHeight;
+    c.drawImage(whiteLogo(),W-pad-tw-16-lw,midY-lh/2-2,lw,lh);
   }
-  c.fillStyle=FG;c.globalAlpha=.8;c.font='40px "Special Elite","Courier New",monospace';c.textAlign='right';c.textBaseline='alphabetic';
-  c.fillText('am.go_',W-pad,H-pad+18);c.globalAlpha=1;
   out.src=cv.toDataURL('image/jpeg',.9);
 }
 async function finish(){

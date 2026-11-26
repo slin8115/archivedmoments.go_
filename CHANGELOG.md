@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.4 — 26 Nov 2026
+- Strip footer: the spade now sits right next to am.go_ in the bottom-right corner; shorter footer
+
 ## v2.3 — 26 Nov 2026
 - Restyled to match the archivedmoments_ brand board
 - Booth screen is the inside front panel: illuminated PHOTOS sign (lights up as the flash), aged cream panel, riveted matte-black metal camera frame with red light during the countdown, eye-level marks, red curtain at the side, wood panelling
