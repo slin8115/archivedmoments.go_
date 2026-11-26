@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## Counter keep-alive — 27 Nov 2026
+- Monthly GitHub Action reads the shared print counter so Abacus's 6-month inactivity rule never wipes it
+
 ## v3.34 — 27 Nov 2026
 - Print counter is now everyone-wide: each printed strip adds 1 to a shared online counter (free Abacus counter API, no account, only a number is stored - never photos)
 - The PRINTS counter on the booth and the No. on each strip show the shared total; falls back to the last known number if offline
