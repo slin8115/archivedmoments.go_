@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.30 — 26 Nov 2026
+- Strip mark (♠ archivedmoments_) moved down into the bottom-right corner, sitting just above the strip's bottom edge with the same margin as the side border
+
 ## v3.29 — 26 Nov 2026
 - Strip screen order: "4×6 print = 3 strips…" now sits above the buttons; the "Because someday…" quote sits below the buttons, just above Created with love
 
