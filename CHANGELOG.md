@@ -5,6 +5,13 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.7 — 26 Nov 2026
+- App opens straight inside the booth (no outside / curtain opening step)
+- No gradients anywhere: flat brand colours plus the real material textures (wood, cream paint, metal, curtain); flat screws
+- Strip screen uses the actual PHOTOS HERE slot artwork from your reference (slot.jpg); the strip drops out of its opening and hangs below it
+- Fix: strip no longer overlaps the buttons on the slot screen
+- Flat PHOTOS lightbox and flat buttons; removed unused styles from the earlier recreated outside and slot
+
 ## v3.6 — 26 Nov 2026
 - Every screen now fits the phone's height, no scrolling: outside, inside the booth and the strip slot
 - Camera window, sign, steps and buttons scale to the space available; the strip in the slot sizes itself to the screen
