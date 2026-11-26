@@ -5,6 +5,14 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.8 — 26 Nov 2026
+- One button: a flat black round camera button starts the booth (no "Start" text); "Upload photos" is now a link underneath
+- Countdown is 3 seconds per photo (instructions updated)
+- Sign now reads PHOTOBOOTH with archivedmoments_ underneath, like the reference lightbox
+- Wood background fills the whole screen behind the booth (no grey showing)
+- PHOTOS HERE slot rebuilt in code so it's sharp (no more pixelation) and bigger: the whole strip drops and sits inside the opening behind rubber flaps
+- Removed "4 poses make a strip"
+
 ## v3.7 — 26 Nov 2026
 - App opens straight inside the booth (no outside / curtain opening step)
 - No gradients anywhere: flat brand colours plus the real material textures (wood, cream paint, metal, curtain); flat screws
