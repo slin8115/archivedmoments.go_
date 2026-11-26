@@ -152,7 +152,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.4';
+const VERSION='1.5';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -428,7 +428,15 @@ renderShots();multiLbl();draw();
 
 $('ver').textContent=`v${VERSION} · updated ${UPDATED}`;
 try{const last=localStorage.getItem('am_ver');if(last&&last!==VERSION)msg.textContent=`Updated to v${VERSION}.`;localStorage.setItem('am_ver',VERSION);}catch(e){}
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v='+VERSION).catch(()=>{}));}
+if('serviceWorker' in navigator){
+  const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+  // when a newer version takes over, reload once so you see it straight away
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload();}});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v='+VERSION).then(reg=>{
+    // check for updates whenever the app comes back to the front
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+  }).catch(()=>{}));
+}
 }
 </script>
 </body>

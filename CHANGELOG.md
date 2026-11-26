@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.5 — 26 Nov 2026
+- Updates show up straight away: the app always checks GitHub for the newest copy instead of using one saved for up to 10 minutes
+- Checks for updates each time you come back to the app, and reloads itself once when a new version arrives
+
 ## v1.4 — 26 Nov 2026
 - Adjust each photo: tap a photo's square to drag it into place and pinch (or use the slider) to zoom, with a thirds grid to help line it up
 - Reset and Replace buttons on the adjust screen

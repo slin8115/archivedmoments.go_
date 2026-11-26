@@ -22,9 +22,11 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // fonts etc. go straight to the network
+  // no-cache: always ask GitHub if there's a newer copy (ignores the 10-minute browser cache)
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then(res => {
+        if (!res.ok) throw new Error('bad response');
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
         return res;
