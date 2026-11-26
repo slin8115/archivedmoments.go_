@@ -7,6 +7,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.37 — 27 Nov 2026
+- Instructions box and photo counter are now exactly as wide as the camera frame above them
+- Camera button sits evenly between the instructions box and the PRINTS / UPLOAD row (no extra gap above it); the session tip (e.g. Photo 2 of 4) floats in the space above the button
+- Strip screen: a little more room above the PHOTOS HERE slot so it doesn't hug the top
+
 ## v3.36 — 27 Nov 2026
 - Strip mark back to the brand typewriter wordmark (archivedmoments_ from the logo), drawn at its exact proportions and a little smaller so it doesn't spread across the strip
 - Instructions box (EYE LEVEL → TAP → POSE 4X → COLLECT) is slimmer: less padding above and below the text; the camera window still keeps the same size

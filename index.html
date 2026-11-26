@@ -66,7 +66,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 #cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(30vw,150px)/1 var(--sans);color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7);pointer-events:none}
 
 /* instruction panel = frame counter */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(92%,330px);margin-top:10px;flex:none;border:1.5px solid #2b2622;border-radius:2px;height:clamp(44px,7.5dvh,64px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:var(--camw,min(92%,330px));margin-top:10px;flex:none;border:1.5px solid #2b2622;border-radius:2px;height:46px}
 .steps i{position:relative;font-style:normal;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border-right:1.5px solid #2b2622;background:center/cover no-repeat;cursor:pointer;color:var(--ink)}
 .steps i:last-child{border-right:0}
@@ -79,13 +79,14 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 .steps.printing i.on{animation:blink 1s steps(2) infinite}
 .steps.printing i:nth-child(2){animation-delay:.25s}.steps.printing i:nth-child(3){animation-delay:.5s}.steps.printing i:nth-child(4){animation-delay:.75s}
 @keyframes blink{50%{box-shadow:inset 0 0 0 3px var(--green);opacity:.75}}
-.steps.howto{height:32px;margin-top:calc(10px + (clamp(44px,7.5dvh,64px) - 32px)/2);margin-bottom:calc((clamp(44px,7.5dvh,64px) - 32px)/2);display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(92%,330px);padding:0 12px;
+.steps.howto{width:var(--camw,min(92%,330px));height:32px;margin-top:24px;margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;
   font:400 clamp(8px,2.4vw,9.5px)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .steps.howto i{height:auto;border:0;padding:0;background:none;display:inline;font-style:normal;color:var(--muted);letter-spacing:0;cursor:default}
 .tip{min-height:1.5em;margin:6px 0 0;flex:none;font:400 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center}
 
 /* control buttons */
-.btns{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:12px 0 22px;flex:none}
+.btns{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:24px 0 46px;flex:none}
+#tip{height:0;min-height:0;margin:0;position:relative;top:6px;overflow:visible;white-space:nowrap}
 .shutter{display:grid;place-items:center;width:clamp(64px,10dvh,84px);aspect-ratio:1;border-radius:50%;border:0;background:#111;color:#f3ead6;cursor:pointer;
   box-shadow:0 0 0 4px var(--cream),0 0 0 6px #111;transition:transform .1s}
 .shutter:active{transform:scale(.94)}
@@ -122,7 +123,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 
 /* outside: PHOTOS HERE output slot on the wood */
 #stripScr{
-  align-items:center;padding:10px 38px 14px 12px}
+  align-items:center;padding:22px 38px 14px 12px}
 .slotarea{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 
 /* rivets: corners, mid-sides */
@@ -279,7 +280,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(-
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.36';
+const VERSION='3.37';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -662,6 +663,8 @@ function fitFloor(){
   document.documentElement.style.setProperty('--floor',Math.max(30,Math.round(b-top))+'px');}
 addEventListener('resize',fitFloor);new MutationObserver(fitFloor).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 setTimeout(fitFloor,0);setTimeout(fitFloor,600);
+// instructions box / counter always match the camera frame's width
+{const cf=document.querySelector('.cam>.metal');if(cf&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--camw',cf.getBoundingClientRect().width+'px')).observe(cf);}
 /* ---------- start ---------- */
 renderLights();
 const vt=`v${VERSION}`;$('ver').textContent=vt;$('ver2').textContent=vt;
