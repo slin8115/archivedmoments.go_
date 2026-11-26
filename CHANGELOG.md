@@ -1,5 +1,7 @@
 # archivedmoments.go_ — changelog
 
+Overview of the app: see README.md.
+
 To release an update:
 1. Open index.html and change VERSION (and UPDATED) near the top of the script.
 2. Add a line below saying what changed.
