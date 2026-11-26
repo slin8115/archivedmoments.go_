@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.2 — 26 Nov 2026
+- After the 4th photo: a few seconds of "Developing your strip…" in the booth with the frame lights blinking
+- The strip then slowly feeds out of the slot (about 5 seconds) while it develops from white
+- Printing sound during the feed: start clunk, motor hum, gear clicks, and a thunk when it drops
+- Save strip / New strip appear once the strip is out
+
 ## v2.1 — 26 Nov 2026
 - Real flash: the screen lights up white just before each camera shot, so faces are lit in dim rooms
 - Auto-brighten: every photo is balanced before the vintage effect, so dark shots come out clear
