@@ -5,6 +5,13 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.6 — 26 Nov 2026
+- 3 portrait photos per strip (each a little taller than wide, 9:10) instead of 4 landscape ones, like classic booth strips
+- Still exactly 2×6 and 2 strips per 4×6 print with the dotted cut line
+- Even 120px (~5mm) black border on left, right and top of each strip; thin 50px gaps between photos
+- Camera window, frame counter thumbnails and adjust screen are now portrait to match
+- Camera keeps the full frame so you can reframe each photo in the adjust screen
+
 ## v2.5 — 26 Nov 2026
 - New Save 4×6 print button: two copies of the strip side by side on one 4×6 (2400 × 3600 px, 600 dpi), with a dotted cut line down the centre and solid ticks at the top and bottom edges
 - Both strips have identical, even borders (same black border on left, right and top of each strip after cutting)
