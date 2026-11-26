@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.6 — 26 Nov 2026
+- Every screen now fits the phone's height, no scrolling: outside, inside the booth and the strip slot
+- Camera window, sign, steps and buttons scale to the space available; the strip in the slot sizes itself to the screen
+- Strip screen buttons on one row: New strip, Save strip, 4×6 print; shorter tips
+
 ## v3.5 — 26 Nov 2026
 - Brand typography applied throughout the app
 - Primary typeface (wordmark only): bold typewriter Courier Prime, lowercase, with a slight ink texture — archivedmoments.go_ and am.go_ (also on the printed strip)
