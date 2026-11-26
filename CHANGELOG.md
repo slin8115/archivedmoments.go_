@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.11 — 26 Nov 2026
+- App icon is now a white spade on soft black; home-screen name is am_
+- Strip screen buttons, option E: Save strip as a full-width cream button on top, New strip and 4×6 print as black buttons underneath; flat, no gradients
+
 ## v3.10 — 26 Nov 2026
 - Strip mark is now the classic spade with am_ next to it, both cut from the brand identity page (exact spade and typewriter lettering, not a substitute font)
 
