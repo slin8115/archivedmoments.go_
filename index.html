@@ -279,7 +279,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(-
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.33';
+const VERSION='3.34';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -573,12 +573,14 @@ async function draw(){
   out.src=cv.toDataURL('image/jpeg',.9);
 }
 async function finish(){
-  S.no=getCount()+1;setCount(S.no);showOdo(true);
+  const hit=fetchCount('hit');   // counts this strip for everyone
   lock(true);
   const L=$('lights');L.classList.add('printing');
   tip.textContent='Developing your strip…';
   camOff();
-  await Promise.all([draw(),sleep(3000)]);                     // a few seconds in the booth
+  const [v]=await Promise.all([hit,sleep(3000)]);               // a few seconds in the booth
+  S.no=v!=null?v:total+1;total=S.no;setLocal(total);showOdo(true);
+  await draw();
   L.classList.remove('printing');lock(false);
   const feed=$('feed'),after=document.querySelectorAll('.after');
   after.forEach(el=>el.classList.add('wait'));
@@ -602,12 +604,20 @@ $('againBtn').addEventListener('click',()=>{
   $('pens').innerHTML='';S.imgs=Array(N).fill(null);$('stripScr').hidden=true;$('booth').hidden=false;renderLights();scrollTo(0,0);
 });
 
-/* ---------- print counter (this phone) ---------- */
-function getCount(){try{return +localStorage.getItem('am_prints')||0}catch(e){return 0}}
-function setCount(n){try{localStorage.setItem('am_prints',n)}catch(e){}}
-function showOdo(tick){const d=String(getCount()).padStart(4,'0');$('odo').innerHTML=[...d].map(c=>`<b>${c}</b>`).join('');
+/* ---------- print counter: everyone-wide (free Abacus counter, no account) ---------- */
+// To reset when you start sharing: change COUNTER_KEY to a new name (e.g. 'launch') - a fresh counter starts at 0.
+const COUNTER_NS='archivedmoments-go',COUNTER_KEY='test';
+const CURL=a=>`https://abacus.jasoncameron.dev/${a}/${COUNTER_NS}/${COUNTER_KEY}`;
+let total=0;
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);}
+async function fetchCount(kind){try{const r=await withTimeout(fetch(CURL(kind),{cache:'no-store'}),3500);if(!r.ok)return null;const j=await r.json();return typeof j.value==='number'?j.value:null}catch(e){return null}}
+function getLocal(){try{return +localStorage.getItem('am_total')||0}catch(e){return 0}}
+function setLocal(n){try{localStorage.setItem('am_total',n)}catch(e){}}
+function showOdo(tick){const d=String(Math.min(total,9999)).padStart(4,'0');$('odo').innerHTML=[...d].map(c=>`<b>${c}</b>`).join('');
   if(tick){const last=$('odo').lastElementChild;if(last)last.classList.add('tick');}}
-showOdo(false);
+async function refreshOdo(){const v=await fetchCount('get');if(v!=null){total=v;setLocal(v);showOdo(false);}}
+total=getLocal();showOdo(false);refreshOdo();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshOdo();});
 /* ---------- tiny pencils on uploaded photos (watermark-faint, tap to adjust) ---------- */
 function renderPens(){
   const P=$('pens');if(!LAY){P.innerHTML='';return;}

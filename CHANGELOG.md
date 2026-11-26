@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.34 — 27 Nov 2026
+- Print counter is now everyone-wide: each printed strip adds 1 to a shared online counter (free Abacus counter API, no account, only a number is stored - never photos)
+- The PRINTS counter on the booth and the No. on each strip show the shared total; falls back to the last known number if offline
+- Currently using a test counter; switching the key name at launch starts a fresh count from 0
+
 ## v3.33 — 27 Nov 2026
 - Print counter on the booth: a little mechanical counter (PRINTS 0012) in the bottom-left of the cream panel, ticking up each time a strip prints
 - Each strip is numbered: "No. 0012" printed under the last photo on the right, opposite "the echoes of my yesterdays_" (on saves and 4×6 prints too)
