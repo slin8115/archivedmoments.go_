@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.4 — 26 Nov 2026
+- New opening screen: the outside of the booth from the brand design (front elevation) — lit PHOTOS sign, cream side panel with archivedmoments_ and sample strips, red curtain over the dark interior with the black stool, wood panels and the PHOTOS HERE slot, all in a riveted metal frame
+- Wordmark inside the booth and on the outside panel now reads archivedmoments.go_ in the typewriter font
+- Tap the curtain (STEP INSIDE): it slides open with a swish and you're inside the booth
+
 ## v3.3 — 26 Nov 2026
 - More realistic, less illustrated booth: real material textures (wood grain, aged cream paint, worn matte-black metal, velvet curtain folds) generated as small images
 - Phillips-head screws on every metal frame, overhead light falling on the cream panel, deeper shadows and edges
