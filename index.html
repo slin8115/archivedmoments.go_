@@ -279,7 +279,7 @@ body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(-
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.34';
+const VERSION='3.35';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -361,7 +361,7 @@ async function flash(){
 
 /* ---------- frame lights ---------- */
 function renderLights(){
-  const left0=S.imgs.filter(x=>!x).length,ut=$('upTxt');if(ut)ut.textContent=left0===N?`Upload ${N} photos`:`Upload ${left0} more`;
+  const left0=S.imgs.filter(x=>!x).length,ut=$('upTxt');const filled=S.imgs.filter(Boolean);if(ut)ut.textContent=left0===N||filled.some(im=>!im._up)?`Upload ${N} photos`:`Upload ${left0} more`;
   const nx=nextFree(),empty=S.imgs.every(x=>!x),L=$('lights');
   if(empty&&!busy){
     L.classList.add('howto');
@@ -540,7 +540,7 @@ function vintage(ctx,x,y,w,h){
 }
 const cv=document.createElement('canvas'),K=1.6;let LAY=null,ready=false;
 async function draw(){
-  if(!ready){try{await LOGO.decode();await AM.decode();}catch(e){}try{await document.fonts.load('400 30px "Courier Prime"');}catch(e){}ready=true;}
+  if(!ready){try{await LOGO.decode();await AM.decode();}catch(e){}try{await document.fonts.load('400 30px "Courier Prime"');await document.fonts.load('700 30px "Courier Prime"');}catch(e){}ready=true;}
   const W=800,pad=30,gap=24,fw=W-pad*2,fh=822,foot=210,H=pad+N*fh+(N-1)*gap+foot; // 800 x 3600 = 1.33x6 in, 3 per 4x6
   LAY={W,H,pad,gap,fw,fh};
   cv.width=Math.round(W*K);cv.height=Math.round(H*K);
@@ -561,14 +561,15 @@ async function draw(){
   c.fillText('the echoes of my yesterdays_',pad,pad+N*fh+(N-1)*gap+22);
   if(S.no){c.textAlign='right';c.fillText('No. '+String(S.no).padStart(4,'0'),W-pad,pad+N*fh+(N-1)*gap+22);}   // strip number, like a real booth
   c.restore();
-  // footer: spade + archivedmoments_ wordmark, bottom-right corner, right edge lined up with the photos
-  const midY=H-pad-13-4;     // sits in the bottom-right corner, same margin from the edge as the side border
-  if(AM.naturalWidth&&LOGO.naturalWidth){
-    const ah=26,aw=ah*AM.naturalWidth/AM.naturalHeight;            // wordmark (underscore sits at the baseline)
-    const sh=34,sw=sh*LOGO.naturalWidth/LOGO.naturalHeight;
-    const ax=W-pad-aw,ay=H-pad-ah;
-    c.drawImage(white(AM),ax,ay,aw,ah);
-    c.drawImage(white(LOGO),ax-12-sw,ay+ah*.86-sh,sw,sh);        // spade base on the letters' baseline
+  // footer: spade + archivedmoments_ in the typewriter face, bottom-right corner, right edge lined up with the photos
+  if(LOGO.naturalWidth){
+    c.save();c.fillStyle=FG;c.textAlign='right';c.textBaseline='alphabetic';
+    c.font='700 30px "Courier Prime","Courier New",monospace';
+    const base=H-pad-6,tw=c.measureText('archivedmoments_').width;
+    c.fillText('archivedmoments_',W-pad,base);
+    const sh=30,sw=sh*LOGO.naturalWidth/LOGO.naturalHeight;
+    c.drawImage(white(LOGO),W-pad-tw-12-sw,base-sh+2,sw,sh);    // spade base on the text baseline
+    c.restore();
   }
   out.src=cv.toDataURL('image/jpeg',.9);
 }

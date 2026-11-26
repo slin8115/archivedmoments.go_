@@ -7,6 +7,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.35 — 27 Nov 2026
+- Upload link only counts down ("Upload 2 more") when you're uploading; during a camera session it stays "Upload 4 photos"
+- Strip mark: archivedmoments_ is now set in the typewriter face (Courier Prime Bold) instead of a scaled image, so it's crisp and never looks stretched
+
 ## Counter keep-alive — 27 Nov 2026
 - Monthly GitHub Action reads the shared print counter so Abacus's 6-month inactivity rule never wipes it
 
