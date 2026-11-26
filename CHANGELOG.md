@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.2 — 26 Nov 2026
+- Instructions panel like the booth's printed one: 4 numbered steps with little line drawings (Sit at eye level, Tap Start, Pose 4 times 5 sec each, Collect your strip)
+- Shown while the booth is idle; switches to the pose counter with thumbnails as soon as a session starts
+
 ## v3.1 — 26 Nov 2026
 - Real photobooth session: tap Start once and the booth takes all 4 photos on its own
 - 5-second countdown with beeps before each photo, flash and shutter, short pause, then the next one
