@@ -5,6 +5,13 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.5 — 26 Nov 2026
+- Brand typography applied throughout the app
+- Primary typeface (wordmark only): bold typewriter Courier Prime, lowercase, with a slight ink texture — archivedmoments.go_ and am.go_ (also on the printed strip)
+- Secondary typeface (all supporting text): clean sans serif (Manrope), regular weight, all caps, wide letter-spacing — tips, buttons, steps, countdown, labels, adjust screen, version line
+- Booth signage (PHOTOS sign, PHOTOS HERE plate) kept as in the booth design
+- Fix: removed a stray 8px page margin
+
 ## v3.4 — 26 Nov 2026
 - New opening screen: the outside of the booth from the brand design (front elevation) — lit PHOTOS sign, cream side panel with archivedmoments_ and sample strips, red curtain over the dark interior with the black stool, wood panels and the PHOTOS HERE slot, all in a riveted metal frame
 - Wordmark inside the booth and on the outside panel now reads archivedmoments.go_ in the typewriter font
