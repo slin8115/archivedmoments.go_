@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v2.8 — 26 Nov 2026
+- Gentle retouch on every photo: softens small blemishes, spots and uneven skin texture while keeping eyes, lashes, lips and hair sharp
+- Only affects skin mid-tones and only faint, low-contrast marks (softened by half at most); film grain and vintage look are applied on top so it stays natural
+- Plain image filter: nothing is AI-generated or added, your real features stay as they are
+
 ## v2.7 — 26 Nov 2026
 - 4 portrait poses per strip again (Pose, Smile, Laugh, Anything), each 9:10
 - Slim classic strip: 1.33 × 6 in (800 × 3600 px at 600 dpi) with a thin, even 30px (~1.3mm) border on left, right and top, 24px gaps
