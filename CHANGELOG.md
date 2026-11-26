@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.28 — 26 Nov 2026
+- Fix: spade viewfinder icon on the camera button keeps its true proportions (was squashed on iPhone)
+
 ## v3.27 — 26 Nov 2026
 - Camera button uses your spade-in-viewfinder icon (shutter-icon.png, cream on the black button) instead of the generic camera
 
