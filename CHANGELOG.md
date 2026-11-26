@@ -5,6 +5,12 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.1 — 26 Nov 2026
+- Choose photos: pick all 3 or 4 at once in the photo picker; they fill the strip in the order you ticked them and replace the old ones
+- Button now says how many to pick (follows the 3/4 photos setting)
+- Shows a note if you pick too many or too few
+- Fix: the 3/4 photos buttons were laid out on top of the page, and the live booth countdown could wipe them
+
 ## v1.0 — 26 Nov 2026
 - First release: live front-camera booth with 3-2-1 countdown, 3 or 4 shots
 - Choose photos from library instead, retake any single shot

@@ -61,7 +61,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 #cam.on{display:flex}
 .vf{position:relative;width:100%;max-width:640px;aspect-ratio:4/3;overflow:hidden;background:#111}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#count{position:absolute;inset:0;display:grid;place-items:center;font:400 min(40vw,200px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font:400 min(40vw,200px)/1 "Bowlby One",sans-serif;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .35s}
 #flash.go{opacity:1;transition:none}
 .camtop{color:#fff;font:600 16px Manrope;margin:0 0 14px;text-align:center}
@@ -97,10 +97,10 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
       <div class="sec">
         <h2>Your shots</h2>
         <div class="shots" id="shots"></div>
-        <label class="btn ghost">Choose photos instead
-          <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos">
+        <label class="btn ghost"><span id="multiLbl">Choose 4 photos from your library</span>
+          <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos from your library">
         </label>
-        <p class="hint">Tap a square to retake just that one from your library or camera.</p>
+        <p class="hint">Tick all your photos in the picker, then tap Add. They go into the strip in the order you ticked them and replace what's there. Tap a single square to swap just that one.</p>
       </div>
 
       <div class="sec"><h2>Frames</h2><div class="chips" id="count"></div></div>
@@ -120,7 +120,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
   <p class="camtop" id="camTop">Get ready…</p>
   <div class="vf">
     <video id="video" playsinline muted autoplay></video>
-    <div id="count"></div>
+    <div id="cd"></div>
   </div>
   <div class="dots" id="dots"></div>
   <p id="camErr" hidden></p>
@@ -134,7 +134,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.0';
+const VERSION='1.1';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -154,7 +154,7 @@ function chips(el,opts,key,label){
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
     S[key]=key=='n'?+b.dataset.k:b.dataset.k;savePrefs();
     el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
-    if(key=='n')renderShots();draw();};
+    if(key=='n'){renderShots();multiLbl();}draw();};
 }
 chips($('count'),{3:'3 photos',4:'4 photos'},'n');
 chips($('filters'),FILTERS,'filter');
@@ -175,9 +175,18 @@ const load=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(i
 $('shots').addEventListener('change',async e=>{const i=+e.target.dataset.i,f=e.target.files[0];if(!f)return;S.imgs[i]=await load(f);renderShots();draw();});
 $('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();draw();});
 $('multi').addEventListener('change',async e=>{
-  for(const f of e.target.files){const i=S.imgs.slice(0,S.n).findIndex(x=>!x);if(i<0)break;S.imgs[i]=await load(f);}
-  e.target.value='';renderShots();draw();
+  const files=[...e.target.files];e.target.value='';
+  if(!files.length)return;
+  const use=files.slice(0,S.n);
+  const imgs=await Promise.all(use.map(f=>load(f).catch(()=>null)));
+  S.imgs=[null,null,null,null];
+  imgs.filter(Boolean).forEach((im,i)=>S.imgs[i]=im);
+  renderShots();draw();
+  if(files.length>S.n)msg.textContent=`Used the first ${S.n} of the ${files.length} photos you picked.`;
+  else if(files.length<S.n)msg.textContent=`Added ${files.length}. Tap an empty square to add the rest.`;
+  else msg.textContent='';
 });
+const multiLbl=()=>{$('multiLbl').textContent=`Choose ${S.n} photos from your library`;};
 $('date').addEventListener('change',e=>{S.date=e.target.checked;savePrefs();draw(true);});
 $('reset').addEventListener('click',()=>{S.imgs=[null,null,null,null];msg.textContent='';renderShots();draw();});
 
@@ -284,7 +293,7 @@ $('saveBtn').addEventListener('click',()=>{
 });
 
 /* ---------- live booth ---------- */
-const cam=$('cam'),video=$('video'),count=$('count'),flash=$('flash');
+const cam=$('cam'),video=$('video'),count=$('cd'),flash=$('flash');
 let stream=null,running=false,cancelled=false;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function dots(done){$('dots').innerHTML=Array.from({length:S.n},(_,i)=>`<i class="${i<done?'done':''}"></i>`).join('');}
@@ -331,7 +340,7 @@ $('startBtn').addEventListener('click',openCam);
 $('camGo').addEventListener('click',run);
 $('camCancel').addEventListener('click',closeCam);
 
-renderShots();draw();
+renderShots();multiLbl();draw();
 
 $('ver').textContent=`v${VERSION} · updated ${UPDATED}`;
 try{const last=localStorage.getItem('am_ver');if(last&&last!==VERSION)msg.textContent=`Updated to v${VERSION}.`;localStorage.setItem('am_ver',VERSION);}catch(e){}
