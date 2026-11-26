@@ -5,6 +5,9 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.27 — 26 Nov 2026
+- Camera button uses your spade-in-viewfinder icon (shutter-icon.png, cream on the black button) instead of the generic camera
+
 ## v3.26 — 26 Nov 2026
 - Solid black status bar instead of see-through: iOS now gives the home-screen app the full screen, so the band at the bottom is gone (needs re-adding the app to the home screen once)
 - Upload link says how many to pick: "Upload 4 photos", then "Upload 2 more" as frames fill (iPhone doesn't let web apps cap the photo picker)
