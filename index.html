@@ -100,7 +100,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
         <label class="btn ghost"><span id="multiLbl">Choose 4 photos from your library</span>
           <input type="file" accept="image/*" multiple id="multi" aria-label="Choose photos from your library">
         </label>
-        <p class="hint">Tick all your photos in the picker, then tap Add. They go into the strip in the order you ticked them and replace what's there. Tap a single square to swap just that one.</p>
+        <p class="hint">Tick all your photos in the picker, then tap Add. They go into the strip in the order you ticked them and replace what's there. You can also tap any square and pick several: they fill from that square onwards.</p>
       </div>
 
       <div class="sec"><h2>Frames</h2><div class="chips" id="count"></div></div>
@@ -134,7 +134,7 @@ h1{font:400 clamp(30px,7vw,48px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='1.1';
+const VERSION='1.2';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const S={n:4,filter:'vintage',colour:'white',date:true,imgs:[null,null,null,null]};
@@ -167,12 +167,20 @@ function renderShots(){
     const im=S.imgs[i];
     return `<div class="shot${im?' has':''}" style="${im?`background-image:url(${im.src})`:''}">
       ${im?'':i+1}
-      <input type="file" accept="image/*" data-i="${i}" aria-label="Photo ${i+1}">
+      <input type="file" accept="image/*" multiple data-i="${i}" aria-label="Photo ${i+1}">
       ${im?`<button class="x" type="button" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button>`:''}
     </div>`}).join('');
 }
 const load=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=typeof src=='string'?src:URL.createObjectURL(src);});
-$('shots').addEventListener('change',async e=>{const i=+e.target.dataset.i,f=e.target.files[0];if(!f)return;S.imgs[i]=await load(f);renderShots();draw();});
+$('shots').addEventListener('change',async e=>{
+  const start=+e.target.dataset.i,files=[...e.target.files];e.target.value='';if(!files.length)return;
+  // one photo replaces this square; several fill this square and the ones after it
+  const use=files.slice(0,S.n-start);
+  const imgs=await Promise.all(use.map(f=>load(f).catch(()=>null)));
+  imgs.forEach((im,k)=>{if(im)S.imgs[start+k]=im;});
+  renderShots();draw();
+  msg.textContent=files.length>use.length?`Used the first ${use.length} of the ${files.length} photos you picked.`:'';
+});
 $('shots').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;e.preventDefault();S.imgs[+r.dataset.rm]=null;renderShots();draw();});
 $('multi').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';

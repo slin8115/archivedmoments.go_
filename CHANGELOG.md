@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v1.2 — 26 Nov 2026
+- Tapping any square now lets you pick several photos at once; they fill from that square onwards
+- One photo picked on a square still replaces just that square
+
 ## v1.1 — 26 Nov 2026
 - Choose photos: pick all 3 or 4 at once in the photo picker; they fill the strip in the order you ticked them and replace the old ones
 - Button now says how many to pick (follows the 3/4 photos setting)
