@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.21 — 26 Nov 2026
+- Uploading photos no longer flashes: each photo slides into its frame with a quiet shutter click (~0.25s each); the flash is kept for real booth shots
+- Replacing a photo in the adjust screen also uses the quiet click
+
 ## v3.20 — 26 Nov 2026
 - Strip screen: the PHOTOS HERE slot and strip are bigger and centred in the free space; the quote, buttons and footer sit at the bottom
 - Slightly slimmer slot plate and flaps so more of the height goes to the strip
