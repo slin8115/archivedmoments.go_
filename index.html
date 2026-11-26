@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="am_">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#5a3e27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -21,8 +21,8 @@
 :root{--type:"Courier Prime","Courier New",monospace;--sans:Manrope,"Helvetica Neue",Arial,sans-serif;--black:#111111;--wood:#6B4A2F;--green:#18352F;--burg:#5A2028;--cream:#ece3cf;--cream2:#e2d6bd;--ink:#1a1714;--muted:#6f6455}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-html{background:#4a3322}
-body{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;background:#4a3322 url(wood.jpg) 0 0/256px;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;
+html{background:#5a3e27}
+body{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;background:#5a3e27 url(wood.jpg) 0 0/256px;color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 /* red curtain hanging at the right of the booth */
 body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:5;pointer-events:none;
@@ -113,8 +113,12 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 .brand span{display:block;margin-top:6px;font:400 10px var(--sans);letter-spacing:.34em}
 
 /* wood panelling */
-.wood{flex:none;margin:0 38px 0 8px;padding:8px 0 10px}
-.ver{margin:0;font:400 8.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#e5d4b8;opacity:.75;text-align:center}
+.wood{flex:none;margin:0 38px 0 8px}
+.ver{margin:0;font:400 8px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e5d4b8;opacity:.75;text-align:left;white-space:nowrap}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 10px}
+.foot2{width:100%;margin-top:auto;padding-bottom:4px}
+.ig{font:400 8px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e5d4b8;text-decoration:none;white-space:nowrap;padding:6px 0}
+.ig span{text-transform:none;text-decoration:underline;text-underline-offset:2px;letter-spacing:.06em}
 
 /* outside: PHOTOS HERE output slot on the wood */
 #stripScr{
@@ -146,7 +150,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 .sb:focus-visible{outline:2px solid #f3ead6;outline-offset:3px}
 .row .bb{min-height:52px;flex-direction:row;font-size:11px;letter-spacing:.14em;padding:0 4px;text-align:center;line-height:1.3}
 .row .bb.print{background:var(--cream);color:#111;box-shadow:inset 0 1px 0 #fff,0 4px 0 #0c0b0a}
-#stripScr .ver{margin-top:16px}
+
 
 
 /* outside */
@@ -221,7 +225,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
       <label class="uplink" id="upBtn">Upload photos<input type="file" accept="image/*" multiple id="upIn" aria-label="Upload photos"></label>
     </div>
   </div>
-  <div class="wood"><p class="ver" id="ver"></p></div>
+  <div class="wood foot"><p class="ver" id="ver"></p><a class="ig" href="https://www.instagram.com/archivedmoments.pr/" target="_blank" rel="noopener">Created with love: <span>@archivedmoments.pr</span></a></div>
 </section>
 
 <section class="scr" id="stripScr" hidden>
@@ -239,7 +243,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
     <button class="sb" id="printBtn" type="button">4×6 print</button>
   </div>
   <p class="tip after" id="tip3">Tap a photo to adjust it · 4×6 print = 3 strips, cut on the dotted lines</p><p class="tip" id="tip2" hidden></p>
-  <p class="ver" id="ver2"></p>
+  <div class="foot foot2"><p class="ver" id="ver2"></p><a class="ig" href="https://www.instagram.com/archivedmoments.pr/" target="_blank" rel="noopener">Created with love: <span>@archivedmoments.pr</span></a></div>
 </section>
 
 <div id="ed" role="dialog" aria-label="Adjust photo">
@@ -257,7 +261,7 @@ body::after{content:"";position:fixed;top:0;bottom:0;right:0;width:30px;z-index:
 <script>
 {
 /* ===== Change this every time you update the app ===== */
-const VERSION='3.16';
+const VERSION='3.17';
 const UPDATED='26 Nov 2026';
 /* ====================================================== */
 const N=4,COUNT=3,BG='#111111',FG='#f5f5f5',POSES=['Pose','Smile','Laugh','Anything'];
@@ -595,7 +599,7 @@ $('printBtn').addEventListener('click',()=>{
 
 /* ---------- start ---------- */
 renderLights();
-const vt=`v${VERSION} · updated ${UPDATED}`;$('ver').textContent=vt;$('ver2').textContent=vt;
+const vt=`v${VERSION}`;$('ver').textContent=vt;$('ver2').textContent=vt;
 try{const last=localStorage.getItem('am_ver');if(last&&last!==VERSION)tip.textContent=`Updated to v${VERSION}.`;localStorage.setItem('am_ver',VERSION);}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!busy)camOff();});
 if('serviceWorker' in navigator){

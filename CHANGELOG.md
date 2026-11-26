@@ -5,6 +5,10 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.17 — 26 Nov 2026
+- Footer on both screens: version number (just vX.Y) in the bottom-left corner, "Created with love: @archivedmoments.pr" on the right, linking to the public Instagram (opens in Safari / Instagram)
+- Background fallback colour (page, manifest, theme) set to the wood's average tone so any edge iOS paints outside the page blends in
+
 ## v3.16 — 26 Nov 2026
 - Wood background now fills the entire screen, including behind the home bar; the page no longer bounces to show a plain brown band
 
