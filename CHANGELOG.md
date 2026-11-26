@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.25 — 26 Nov 2026
+- Undid the v3.19 stretch: the band below the home-screen app is outside the page, so stretching pushed the version number behind it
+- New dark floor strip (#2a1f17) along the bottom behind the footer, the same colour iOS paints in that band, so they read as one continuous base
+- Floor height follows the footer on each screen
+
 ## v3.24 — 26 Nov 2026
 - Strip mark is now the spade with archivedmoments_ next to it, bottom-right corner, right edge lined up with the photos; wordmark cut from the primary logo in the brand book (wordmark.png)
 
