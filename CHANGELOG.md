@@ -5,6 +5,11 @@ To release an update:
 2. Add a line below saying what changed.
 3. Upload all the files to your site, replacing the old ones.
 
+## v3.9 — 26 Nov 2026
+- One continuous wood background behind everything (no seams or colour bands at the bottom)
+- Removed the archivedmoments.go_ / PHOTOBOOTH wordmark from the booth panel
+- Upload photos link moved to the bottom-right corner of the cream panel
+
 ## v3.8 — 26 Nov 2026
 - One button: a flat black round camera button starts the booth (no "Start" text); "Upload photos" is now a link underneath
 - Countdown is 3 seconds per photo (instructions updated)
